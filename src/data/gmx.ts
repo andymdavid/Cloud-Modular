@@ -269,7 +269,7 @@ export const gmxFaqs = [
   },
   {
     title: "Does magnetic water treatment really work?",
-    body: "Laboratory work, including a blind trial at Trinity College Dublin, has shown that a magnetic field changes the way calcium carbonate crystallises, towards a softer deposit. Results in the field depend on the water, the flow and how carefully the units are fitted, and some trials of other brands found no benefit. That is why we size every job to GMX's installation rules. The spec sheet sets out the research on both sides.",
+    body: "Laboratory work, including a blind trial at Trinity College Dublin, has shown that a magnetic field changes the way calcium carbonate crystallises, towards a softer deposit. Results in the field depend on the water, the flow and how carefully the units are fitted, which is why we size every job to GMX's installation rules. The spec sheet sets out the research.",
   },
   {
     title: "What pipe does it fit?",
