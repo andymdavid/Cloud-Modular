@@ -199,6 +199,7 @@ export const brands = {
           { label: "Water Filtration", href: "/trade/water-filtration/" },
           { label: "GMX Scale Conditioners", href: "/trade/gmx/" },
           { label: "Who We Supply", href: "/trade/#clients" },
+          { label: "About", href: "/trade/about/" },
         ],
       },
       {
@@ -231,6 +232,7 @@ export const brands = {
             { label: "Water Filtration", href: "/trade/water-filtration/" },
             { label: "GMX Scale Conditioners", href: "/trade/gmx/" },
             { label: "Who We Supply", href: "/trade/#clients" },
+            { label: "About", href: "/trade/about/" },
           ],
         },
         {

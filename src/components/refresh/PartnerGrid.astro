@@ -9,21 +9,26 @@ import { sizeLogo } from "@/utils/logos";
  */
 interface Props {
   class?: string;
+  /** Another set of logos, such as a brand's clients; the delivery partners by default. */
+  logos?: readonly { slug: string; name: string; width: number; height: number; ink: number }[];
+  /** Folder in public/ that holds `<slug>.png`. */
+  path?: string;
+  label?: string;
 }
 
-const { class: className } = Astro.props;
+const { class: className, logos = partners, path = "/partners", label = "Delivery partners" } = Astro.props;
 
-const sized = partners.map((partner) => ({ ...partner, ...sizeLogo(partner) }));
+const sized = logos.map((partner) => ({ ...partner, ...sizeLogo(partner) }));
 ---
 
-<ul class:list={["grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5", className]} aria-label="Delivery partners">
+<ul class:list={["grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5", className]} aria-label={label}>
   {sized.map((partner, index) => (
     <li class="partner-cell flex items-center justify-center border-t border-line/[var(--rule-alpha)]" data-reveal style={`--reveal-delay:${(index % 5) * 60}ms`}>
       <span
         role="img"
         aria-label={partner.name}
         class="partner-logo block"
-        style={`--w:${partner.w.toFixed(2)}rem;--h:${partner.h.toFixed(2)}rem;--logo:url(/partners/${partner.slug}.png)`}
+        style={`--w:${partner.w.toFixed(2)}rem;--h:${partner.h.toFixed(2)}rem;--logo:url(${path}/${partner.slug}.png)`}
       ></span>
     </li>
   ))}

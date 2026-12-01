@@ -1,0 +1,93 @@
+---
+import RefreshLayout from "@/layouts/RefreshLayout.astro";
+import PageIntro from "@/components/refresh/PageIntro.astro";
+import SplitSection from "@/components/refresh/SplitSection.astro";
+import SectionHead from "@/components/refresh/SectionHead.astro";
+import CardRow from "@/components/refresh/CardRow.astro";
+import MediaCard from "@/components/refresh/MediaCard.astro";
+import GetStarted from "@/components/refresh/GetStarted.astro";
+import PartnerGrid from "@/components/refresh/PartnerGrid.astro";
+import { site, team } from "@/data/site";
+import { tradeCaseStudies, tradeClients } from "@/data/trade";
+
+// About Cloud Trade, on the Cloud Modular About's layout: the brand's story, the shared team, and the clients in place
+// of Modular's delivery partners. The story is a draft from facts already on the Trade pages, for the user to edit.
+const title = "About Us | Cloud Trade";
+const description =
+  "Cloud Trade gives builders and developers access to international manufacturing, with sourcing, quality control and delivery to site managed by our team.";
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Cloud Trade", item: `${site.url}/trade/` },
+    { "@type": "ListItem", position: 2, name: "About Us", item: `${site.url}/trade/about/` },
+  ],
+};
+---
+
+<RefreshLayout title={title} description={description} canonical="/trade/about/" structuredData={breadcrumbSchema} brand="trade">
+  <!-- On phones the intro and the image under it fill the first screen -->
+  <div class="intro-screen mb-section">
+    <PageIntro label="About Cloud Trade" title="Direct access to international manufacturing" lead={description} />
+
+    <!-- Full-width image under the intro -->
+    <div class="wide-row intro-grow" data-reveal>
+      <div class="intro-frame aspect-[4/3] overflow-hidden rounded bg-stone sm:aspect-[21/9]">
+        <img src="/trade/projects/griffin/reside-street.webp" alt="Reside on Money, a Griffin Group apartment building in Perth" width="1920" height="1280" fetchpriority="high" class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </div>
+
+  <SplitSection id="story" label="Our story">
+    <p class="text-about">Giving builders and developers direct access to international manufacturing, with every step from quote to site managed for them.</p>
+    <div class="mt-8 max-w-measure space-y-5 text-body text-fg-muted">
+      <p>Most building products in Australia reach a project through local suppliers and wholesalers. Buying direct from manufacturers overseas can cost far less, but it takes work most project teams don't have time for: finding the right manufacturer, confirming products meet Australian Standards, inspecting them before they ship, and managing freight, customs and delivery.</p>
+      <p>Cloud Trade was set up to take on that work. Through trade relationships built over 30 years in China, we give builders and developers access to products made to Australian Standards at least 45% below local prices.</p>
+      <p>Our team manages each order from schedule to site, covering manufacture, quality control and testing, freight and delivery. Every quote, approval, certificate and delivery date sits in the client's account, and nothing is ordered until they sign off.</p>
+      <p>We have supplied projects across Australia since 2014, including tapware and sanitary ware for Griffin Group's developments in Perth, and bathroom cabinetry, tapware and toilets for 980 bathrooms at Roy Hill, now Hancock Iron Ore.</p>
+    </div>
+  </SplitSection>
+
+  <section id="team" data-theme="light" class="scroll-mt-header pb-section">
+    <div class="shell">
+      <SectionHead
+        label="Our team"
+        title="Experience across procurement and construction"
+        intro="Our team brings decades of experience in international procurement, construction, engineering, compliance and logistics."
+      />
+    </div>
+    <CardRow label="Our team" columns={4} class="mt-10 sm:mt-12">
+      {team.map((member, index) => (
+        <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
+          <MediaCard
+            image={member.image}
+            alt={member.name}
+            width={1254}
+            height={1254}
+            imagePosition={member.position}
+            meta={member.role}
+            title={member.name}
+            description={member.bio}
+            size="compact"
+          />
+        </li>
+      ))}
+    </CardRow>
+  </section>
+
+  <!-- Clients: one gold logo per cell, as Modular's partners -->
+  <section id="clients" data-theme="light" class="scroll-mt-header pb-section">
+    <div class="shell">
+      <SectionHead label="Clients" title="Who we supply" intro={tradeCaseStudies.intro} />
+      <PartnerGrid class="mt-10 sm:mt-12" logos={tradeClients} path="/trade/clients" label="Clients" />
+    </div>
+  </section>
+
+  <GetStarted
+    text="Send us your schedule and we will come back with a quote, with the compliance for every product."
+    actions={[
+      { label: "Send us your schedule", href: "/trade/start/" },
+      { label: "Talk to our team", href: "/trade/contact/" },
+    ]}
+  />
+</RefreshLayout>
