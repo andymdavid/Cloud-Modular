@@ -311,6 +311,7 @@ export const brands = {
       {
         label: "Help",
         links: [
+          { label: "About", href: "/living/about/" },
           { label: "Delivery and Returns", href: "/living/help/" },
           { label: "Contact", href: "/living/contact/" },
         ],
@@ -353,6 +354,7 @@ export const brands = {
           label: "Contact",
           links: [
             { label: "Contact Us", href: "/living/contact/" },
+            { label: "About", href: "/living/about/" },
           ],
         },
       ],
