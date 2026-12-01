@@ -16,6 +16,13 @@ export const tradeClients = [
   { slug: "seashells", name: "Seashells Jurien Bay", width: 344, height: 222, ink: 0.106 },
 ] as const;
 
+// The About page's client grid: every client above, plus Jurien Bay Resort and MVP Group.
+export const tradeAboutClients = [
+  ...tradeClients,
+  { slug: "jurien-bay-resort", name: "Jurien Bay Resort", width: 555, height: 316, ink: 0.094 },
+  { slug: "mvp-group", name: "MVP Group", width: 321, height: 177, ink: 0.172 },
+] as const;
+
 export const tradeHero = {
   title: "End-to-end procurement for the built environment.",
   lead: "A trade network built on 30 years of business in China, with prices at least 45% below local suppliers.",

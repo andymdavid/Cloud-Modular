@@ -8,7 +8,7 @@ import MediaCard from "@/components/refresh/MediaCard.astro";
 import GetStarted from "@/components/refresh/GetStarted.astro";
 import PartnerGrid from "@/components/refresh/PartnerGrid.astro";
 import { site, team } from "@/data/site";
-import { tradeCaseStudies, tradeClients } from "@/data/trade";
+import { tradeAboutClients, tradeCaseStudies } from "@/data/trade";
 
 // About Cloud Trade, on the Cloud Modular About's layout: the brand's story, the shared team, and the clients in place
 // of Modular's delivery partners. The story is a draft from facts already on the Trade pages, for the user to edit.
@@ -79,7 +79,7 @@ const breadcrumbSchema = {
   <section id="clients" data-theme="light" class="scroll-mt-header pb-section">
     <div class="shell">
       <SectionHead label="Clients" title="Who we supply" intro={tradeCaseStudies.intro} />
-      <PartnerGrid class="mt-10 sm:mt-12" logos={tradeClients} path="/trade/clients" label="Clients" />
+      <PartnerGrid class="mt-10 sm:mt-12" logos={tradeAboutClients} path="/trade/clients" label="Clients" />
     </div>
   </section>
 
