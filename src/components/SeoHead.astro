@@ -18,7 +18,7 @@ const {
   title,
   description,
   canonical = Astro.url.pathname,
-  image = "/og-image.webp?v=2",
+  image = "/og-image.jpg",
   noindex = false,
   structuredData = [],
   fontsHref = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Baskervville:wght@400&display=swap",
@@ -28,7 +28,8 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonical, site.url).toString();
-const imageUrl = new URL(image, site.url).toString();
+// Cloudflare Pages previews point the share image at their own deployment, since the live site serves the old images
+const imageUrl = new URL(image, process.env.CF_PAGES_URL || site.url).toString();
 const pageSchemas = Array.isArray(structuredData) ? structuredData : [structuredData];
 
 const organizationSchema = {
