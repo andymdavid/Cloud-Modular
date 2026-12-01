@@ -28,8 +28,10 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonical, site.url).toString();
-// Cloudflare Pages previews point the share image at their own deployment, since the live site serves the old images
-const imageUrl = new URL(image, process.env.CF_PAGES_URL || site.url).toString();
+// Cloudflare Pages previews point the share image at the project's public address (each deployment's own address sits
+// behind Cloudflare Access), since the live site serves the old images
+const previewUrl = process.env.CF_PAGES_URL?.replace(/\/\/[^.]+\./, "//");
+const imageUrl = new URL(image, previewUrl || site.url).toString();
 const pageSchemas = Array.isArray(structuredData) ? structuredData : [structuredData];
 
 const organizationSchema = {
