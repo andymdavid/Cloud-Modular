@@ -1,5 +1,6 @@
 # Cloudflare Pages: Cloud Modular moved from the root to /modular/ when the Cloud parent took the root.
 # Old addresses, including every cloudmodular.com.au page, go to their new place.
+# Cloud Homes is listed page by page: its images stay in /cloud-homes/, so a catch-all would redirect them too.
 /about /modular/about/ 301
 /about/* /modular/about/:splat 301
 /contact /modular/contact/ 301
@@ -19,6 +20,12 @@
 /why-cloud-modular /modular/why-cloud-modular/ 301
 /why-cloud-modular/* /modular/why-cloud-modular/:splat 301
 /cloud-homes /modular/cloud-homes/ 301
-/cloud-homes/* /modular/cloud-homes/:splat 301
+/cloud-homes/ /modular/cloud-homes/ 301
+/cloud-homes/design /modular/cloud-homes/design/ 301
+/cloud-homes/design/ /modular/cloud-homes/design/ 301
+/cloud-homes/how-it-works /modular/cloud-homes/how-it-works/ 301
+/cloud-homes/how-it-works/ /modular/cloud-homes/how-it-works/ 301
+/cloud-homes/availability /modular/cloud-homes/availability/ 301
+/cloud-homes/availability/ /modular/cloud-homes/availability/ 301
 /alt-home/ /modular/ 301
 /cloud/ / 301
