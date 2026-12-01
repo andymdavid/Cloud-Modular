@@ -4,7 +4,7 @@ import { sizeLogo } from "@/utils/logos";
 /**
  * Client logos in a slow, endless row under a hero: the label at the page margin, then the logos drifting left as
  * gold masks (as PartnerGrid), faded out at both ends. The set is repeated once so the loop has no seam. Hovering
- * pauses it; reduced motion shows one still, wrapping row.
+ * with a mouse eases it to a stop and leaving eases it back up to speed; reduced motion shows one still, wrapping row.
  */
 interface Props {
   label: string;
@@ -44,6 +44,31 @@ const sized = logos.map((logo) => ({ ...logo, ...sizeLogo(logo, 3.2, 9.5) }));
   </div>
 </section>
 
+<script>
+  // Ease the drift's speed rather than pausing it outright: down to a stop on hover, back up to speed on leave
+  document.querySelectorAll<HTMLElement>(".client-viewport").forEach((viewport) => {
+    const track = viewport.querySelector<HTMLElement>(".client-track");
+    let frame = 0;
+
+    const easeTo = (target: number, duration: number) => {
+      const drift = track?.getAnimations()[0];
+      if (!drift) return;
+      cancelAnimationFrame(frame);
+      const from = drift.playbackRate;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        drift.playbackRate = from + (target - from) * t * t * (3 - 2 * t);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    viewport.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && easeTo(0, 1200));
+    viewport.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && easeTo(1, 1800));
+  });
+</script>
+
 <style>
   /* Fade the logos in and out at the ends of the row */
   .client-viewport {
@@ -81,10 +106,6 @@ const sized = logos.map((logo) => ({ ...logo, ...sizeLogo(logo, 3.2, 9.5) }));
   @media (prefers-reduced-motion: no-preference) {
     .client-track {
       animation: client-drift 48s linear infinite;
-    }
-
-    .client-viewport:hover .client-track {
-      animation-play-state: paused;
     }
   }
 
