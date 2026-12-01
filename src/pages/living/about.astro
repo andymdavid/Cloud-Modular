@@ -2,6 +2,8 @@
 import RefreshLayout from "@/layouts/RefreshLayout.astro";
 import PageIntro from "@/components/refresh/PageIntro.astro";
 import SplitSection from "@/components/refresh/SplitSection.astro";
+import SectionHead from "@/components/refresh/SectionHead.astro";
+import RoomTiles from "@/components/living/RoomTiles.astro";
 import GetStarted from "@/components/refresh/GetStarted.astro";
 import { site } from "@/data/site";
 
@@ -41,6 +43,13 @@ const breadcrumbSchema = {
       <p>If you're not sure where to start, our team can help you choose pieces for your space.</p>
     </div>
   </SplitSection>
+
+  <section id="rooms" data-theme="light" class="scroll-mt-header pb-section">
+    <div class="shell">
+      <SectionHead label="Shop by room" title="Every room in the home" />
+      <RoomTiles class="mt-10 sm:mt-12" />
+    </div>
+  </section>
 
   <GetStarted
     text="Need help choosing, or furnishing a whole home? Send us a message and our team will help."

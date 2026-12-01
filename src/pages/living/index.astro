@@ -4,6 +4,7 @@ import SectionHead from "@/components/refresh/SectionHead.astro";
 import ProductCard from "@/components/living/ProductCard.astro";
 import ProductArt from "@/components/living/ProductArt.astro";
 import ShopTheRoom from "@/components/living/ShopTheRoom.astro";
+import RoomTiles from "@/components/living/RoomTiles.astro";
 import { livingCategories, livingHero, livingProducts, livingRooms } from "@/data/living";
 import { site } from "@/data/site";
 
@@ -58,20 +59,7 @@ const pageSchema = {
   <section id="rooms" data-theme="light" class="scroll-mt-header pb-section pt-section">
     <div class="shell">
       <SectionHead label="Shop by room" title="Every room in the home" rule={false} />
-      <ul class="mt-10 grid sm:mt-12 grid-cols-2 gap-gap-sm lg:grid-cols-3" aria-label="Rooms">
-        {livingRooms.map((room, index) => (
-          <li data-reveal style={`--reveal-delay:${(index % 3) * 80}ms`}>
-            <a href={`/living/rooms/${room.slug}/`} class="room-tile group relative block aspect-[4/5] overflow-hidden rounded bg-stone sm:aspect-[4/3]">
-              <img src={room.image} alt="" width={room.width} height={room.height} loading="lazy" class="h-full w-full object-cover transition-transform duration-slow ease-cm-out group-hover:scale-[1.03]" style={`object-position:${room.imagePosition ?? "center"}`} />
-              <span class="room-tile-shade absolute inset-0" aria-hidden="true"></span>
-              <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-paper sm:p-5">
-                <span class="text-h3 font-normal">{room.title}</span>
-                <span class="label text-paper max-sm:hidden">Shop</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <RoomTiles class="mt-10 sm:mt-12" />
     </div>
   </section>
 
@@ -131,13 +119,5 @@ const pageSchema = {
         rgb(11 11 12 / 0.1) calc(var(--scrim) * 0.75),
         rgb(11 11 12 / 0) var(--scrim)
       );
-  }
-
-  .room-tile {
-    clip-path: inset(0 round var(--radius-media));
-  }
-
-  .room-tile-shade {
-    background: linear-gradient(to top, rgb(11 11 12 / 0.5), rgb(11 11 12 / 0) 45%);
   }
 </style>

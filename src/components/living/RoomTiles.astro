@@ -1,0 +1,38 @@
+---
+import { livingRooms } from "@/data/living";
+
+/**
+ * Shop by room: one image tile per room, each linking to its room page, two across on phones and three on wide
+ * screens. Used on the Living home and the About.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<ul class:list={["grid grid-cols-2 gap-gap-sm lg:grid-cols-3", className]} aria-label="Rooms">
+  {livingRooms.map((room, index) => (
+    <li data-reveal style={`--reveal-delay:${(index % 3) * 80}ms`}>
+      <a href={`/living/rooms/${room.slug}/`} class="room-tile group relative block aspect-[4/5] overflow-hidden rounded bg-stone sm:aspect-[4/3]">
+        <img src={room.image} alt="" width={room.width} height={room.height} loading="lazy" class="h-full w-full object-cover transition-transform duration-slow ease-cm-out group-hover:scale-[1.03]" style={`object-position:${room.imagePosition ?? "center"}`} />
+        <span class="room-tile-shade absolute inset-0" aria-hidden="true"></span>
+        <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-paper sm:p-5">
+          <span class="text-h3 font-normal">{room.title}</span>
+          <span class="label text-paper max-sm:hidden">Shop</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .room-tile {
+    clip-path: inset(0 round var(--radius-media));
+  }
+
+  .room-tile-shade {
+    background: linear-gradient(to top, rgb(11 11 12 / 0.5), rgb(11 11 12 / 0) 45%);
+  }
+</style>
