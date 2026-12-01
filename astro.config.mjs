@@ -8,8 +8,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     sitemap({
-      // The fact review is for the team only
-      filter: (page) => !page.includes("/review/"),
+      // Pages kept out of search: the team's fact review, the cart, and local working pages (zz-)
+      filter: (page) => !/\/(review|living\/cart|zz-[^/]*)\/$/.test(new URL(page).pathname),
     }),
   ],
 });

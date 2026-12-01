@@ -64,18 +64,18 @@ const uses = [
 const gallery: GalleryRow[] = [
   {
     kind: "full",
-    image: { src: "/modular/cloud-homes/generated/backyard.webp", alt: "A white Cloud Home 2 Bed at the back of a suburban garden, with a limestone path to its deck, native planting and the corner of a red-brick house beside it", width: 2560, height: 1429 },
+    image: { src: "/cloud-homes/generated/backyard.webp", alt: "A white Cloud Home 2 Bed at the back of a suburban garden, with a limestone path to its deck, native planting and the corner of a red-brick house beside it", width: 2560, height: 1429 },
   },
   {
     kind: "pair",
     images: [
-      { src: "/modular/cloud-homes/generated/living.webp", alt: "The 2 Bed's kitchen and dining area in morning light, with white cabinets, a window over the sink, a timber table and oak-look floors", width: 2560, height: 1717 },
-      { src: "/modular/cloud-homes/generated/bedroom.webp", alt: "The 2 Bed's main bedroom in low afternoon sun, with rumpled oatmeal linen, a rust throw across the bed and a timber bedside table with a cup, an open book and a sprig of eucalyptus", width: 2560, height: 1717 },
+      { src: "/cloud-homes/generated/living.webp", alt: "The 2 Bed's kitchen and dining area in morning light, with white cabinets, a window over the sink, a timber table and oak-look floors", width: 2560, height: 1717 },
+      { src: "/cloud-homes/generated/bedroom.webp", alt: "The 2 Bed's main bedroom in low afternoon sun, with rumpled oatmeal linen, a rust throw across the bed and a timber bedside table with a cup, an open book and a sprig of eucalyptus", width: 2560, height: 1717 },
     ],
   },
   {
     kind: "full",
-    image: { src: "/modular/cloud-homes/generated/deck.webp", alt: "A father on the deck of a Cloud Home 2 Bed at dusk as his daughter shows him a gum leaf, with the living room glowing behind the sliding door", width: 2560, height: 1429 },
+    image: { src: "/cloud-homes/generated/deck.webp", alt: "A father on the deck of a Cloud Home 2 Bed at dusk as his daughter shows him a gum leaf, with the living room glowing behind the sliding door", width: 2560, height: 1429 },
   },
 ];
 
@@ -84,11 +84,11 @@ const fromPrice = Math.min(...cloudHomes.map((home) => home.fromPrice));
 // The hero film, as the home page's: a 10-second loop of the 2 Bed at dusk, made from the dusk still. The poster is its
 // opening frame, so the film starts without a jump.
 const heroVideo = "/media/cloud-homes-hero.mp4";
-const heroPoster = "/modular/cloud-homes/hero-poster.webp";
+const heroPoster = "/cloud-homes/hero-poster.webp";
 const shownProjects = projects.slice(0, 3);
 ---
 
-<RefreshLayout title={title} description={description} canonical="/modular/cloud-homes/" image="/modular/cloud-homes/og-image.jpg" structuredData={schemas} overlayHeader>
+<RefreshLayout title={title} description={description} canonical="/modular/cloud-homes/" image="/cloud-homes/og-image.jpg" structuredData={schemas} overlayHeader>
   <!-- Hero (as the home page): a short film of the 2 Bed at dusk, full bleed under the header, with the display line
        bottom-left and the product line and button bottom-right -->
   <section data-hero data-theme="dark" class="relative h-[100svh] min-h-[560px] overflow-hidden">
@@ -127,7 +127,7 @@ const shownProjects = projects.slice(0, 3);
     </div>
     <div class="wide-row mt-12 sm:mt-16" data-reveal>
       <div class="stage-frame relative aspect-[4/3] overflow-hidden rounded sm:aspect-[16/9]" data-peek>
-        <img src="/modular/cloud-homes/two-bed-wide.webp" alt="Render of the 2 Bed Cloud Home in white fibre cement panels, with solar panels and a covered deck at the entry" width="2400" height="1350" loading="lazy" class="absolute inset-0 h-full w-full object-cover" data-peek-still />
+        <img src="/cloud-homes/two-bed-wide.webp" alt="Render of the 2 Bed Cloud Home in white fibre cement panels, with solar panels and a covered deck at the entry" width="2400" height="1350" loading="lazy" class="absolute inset-0 h-full w-full object-cover" data-peek-still />
         <div class="absolute inset-0" data-peek-host></div>
         <p class="peek-hint label label-muted" hidden data-peek-hint>Drag to turn the 2 Bed</p>
         <div class="peek-views" role="group" aria-label="View" hidden data-peek-views>
@@ -155,7 +155,7 @@ const shownProjects = projects.slice(0, 3);
         <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
           <MediaCard
             href={`/modular/cloud-homes/design/?home=${home.id}`}
-            image={`/modular/cloud-homes/${home.id}.webp`}
+            image={`/cloud-homes/${home.id}.webp`}
             alt={homeImages[home.id].alt}
             width={1000}
             height={1250}
@@ -173,7 +173,7 @@ const shownProjects = projects.slice(0, 3);
   <ProjectGallery rows={gallery} />
 
   <!-- The 2 Bed in use (made from the 3D model's own render of the deck), and the four uses on the slate panel -->
-  <ImagePanel id="uses" label="Ways to use it" title="Live in it, share it or rent it out" image="/modular/cloud-homes/generated/ways-to-use-it.webp" alt="A woman with a mug of coffee leans by the sliding door of a white Cloud Home at golden hour, on a timber deck under a black louvred vergola, with kangaroo paw and native grasses in the garden" width={1600} height={1986} imagePosition="center 40%">
+  <ImagePanel id="uses" label="Ways to use it" title="Live in it, share it or rent it out" image="/cloud-homes/generated/ways-to-use-it.webp" alt="A woman with a mug of coffee leans by the sliding door of a white Cloud Home at golden hour, on a timber deck under a black louvred vergola, with kangaroo paw and native grasses in the garden" width={1600} height={1986} imagePosition="center 40%">
     <Accordion items={uses} name="uses" openFirst />
   </ImagePanel>
 

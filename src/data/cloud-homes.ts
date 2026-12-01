@@ -230,12 +230,12 @@ export const homeSteps = [
   {
     title: "Design yours",
     body: "Choose your home and finishes, then send us your design and your site address.",
-    image: { src: "/modular/cloud-homes/plan-two-bed.webp", alt: "The 2 Bed from above with its roof lifted off, showing the living room, two bedrooms, bathroom and deck", width: 1000, height: 1250, position: "center" },
+    image: { src: "/cloud-homes/plan-two-bed.webp", alt: "The 2 Bed from above with its roof lifted off, showing the living room, two bedrooms, bathroom and deck", width: 1000, height: 1250, position: "center" },
   },
   {
     title: "Site review and proposal",
     body: "We review your site and send a proposal with the scope, the price and the programme.",
-    image: { src: "/modular/cloud-homes/generated/backyard.webp", alt: "A Cloud Home 2 Bed in a suburban backyard, with a paved path to its deck and native planting", width: 2560, height: 1429, position: "47% center" },
+    image: { src: "/cloud-homes/generated/backyard.webp", alt: "A Cloud Home 2 Bed in a suburban backyard, with a paved path to its deck and native planting", width: 2560, height: 1429, position: "47% center" },
   },
   {
     title: "Approvals and manufacture",
@@ -245,7 +245,7 @@ export const homeSteps = [
   {
     title: "Delivery and handover",
     body: "Your home is shipped, craned onto its footings and connected, then the keys are handed over.",
-    image: { src: "/modular/cloud-homes/generated/deck.webp", alt: "A father on the deck of a Cloud Home 2 Bed at dusk as his daughter shows him a gum leaf", width: 2560, height: 1429, position: "64% center" },
+    image: { src: "/cloud-homes/generated/deck.webp", alt: "A father on the deck of a Cloud Home 2 Bed at dusk as his daughter shows him a gum leaf", width: 2560, height: 1429, position: "64% center" },
   },
 ] as const;
 
@@ -265,20 +265,20 @@ export const homeJourney: JourneyItem[] = [
     kind: "step",
     title: "Design yours",
     body: "Choose your home, then its cladding, colours, solar and finishes in 3D. When you are happy with it, send us your design and your site address.",
-    image: { src: "/modular/cloud-homes/two-bed-wide.webp", alt: "Render of the 2 Bed Cloud Home in white fibre cement panels, with solar panels and a covered deck at the entry", width: 2400, height: 1350 },
+    image: { src: "/cloud-homes/two-bed-wide.webp", alt: "Render of the 2 Bed Cloud Home in white fibre cement panels, with solar panels and a covered deck at the entry", width: 2400, height: 1350 },
     demo: true,
   },
   {
     kind: "step",
     title: "Site review",
     body: "We review your site to check that your home suits it, including access for delivery and the crane.",
-    image: { src: "/modular/cloud-homes/generated/site-review.webp", alt: "A Cloud Home on a leafy Perth street in morning light, between brick bungalows, with the city in the distance", width: 1126, height: 1397 },
+    image: { src: "/cloud-homes/generated/site-review.webp", alt: "A Cloud Home on a leafy Perth street in morning light, between brick bungalows, with the city in the distance", width: 1126, height: 1397 },
   },
   {
     kind: "step",
     title: "Your proposal",
     body: "We send you a proposal with the scope, the price and the programme. Once you accept it, we get started.",
-    image: { src: "/modular/cloud-homes/plan-two-bed.webp", alt: "The 2 Bed from above with its roof lifted off, showing the living room, two bedrooms, bathroom and deck", width: 1000, height: 1250 },
+    image: { src: "/cloud-homes/plan-two-bed.webp", alt: "The 2 Bed from above with its roof lifted off, showing the living room, two bedrooms, bathroom and deck", width: 1000, height: 1250 },
   },
   { kind: "milestone", title: "Proposal accepted" },
   {

@@ -62,8 +62,7 @@ export const brands = {
         label: "Company",
         links: [
           { label: "About", href: "/#about" },
-          { label: "Projects", href: "/modular/our-work/" },
-          { label: "Manufacturing & Quality", href: "/modular/quality/" },
+          { label: "Selected work", href: "/#practice" },
         ],
       },
       {
@@ -72,7 +71,7 @@ export const brands = {
       },
     ],
     footer: {
-      blurb: "Modular buildings, supply for the trade, and furniture and homewares for the home.",
+      blurb: "Based in Perth, Cloud brings together expertise in modular manufacturing, construction procurement, furniture and homewares.",
       groups: [
         {
           label: "Our brands",
@@ -87,8 +86,7 @@ export const brands = {
           links: [
             { label: "Home", href: "/" },
             { label: "About", href: "/#about" },
-            { label: "Projects", href: "/modular/our-work/" },
-            { label: "Manufacturing & Quality", href: "/modular/quality/" },
+            { label: "Selected work", href: "/#practice" },
           ],
         },
         {
