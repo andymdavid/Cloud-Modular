@@ -6,7 +6,8 @@ import MediaCard from "@/components/refresh/MediaCard.astro";
 import GetStarted from "@/components/refresh/GetStarted.astro";
 import { brands, parent } from "@/data/brands";
 import { site } from "@/data/site";
-import { tradeHero } from "@/data/trade";
+import ClientStrip from "@/components/refresh/ClientStrip.astro";
+import { tradeClients, tradeHero } from "@/data/trade";
 import { livingHero } from "@/data/living";
 
 // Cloud, the parent: what Cloud is, the three brands, and the proof every brand shares. It sits at the root, with
@@ -89,7 +90,7 @@ const practice = [
   {
     meta: "Featured project · Cloud Modular",
     title: "Seashells Jurien Bay",
-    description: "108 modular residences on Western Australia's Turquoise Coast, made in our manufacturing facility in Foshan.",
+    description: "108 modular residences on Western Australia's Turquoise Coast.",
     href: "/modular/our-work/seashells-jurien-bay/",
     image: "/projects/seashells-jurien-bay/aerial.webp",
     width: 2400,
@@ -232,7 +233,7 @@ const practice = [
   </section>
 
   <!-- Cloud in practice: a project and a trade collaboration -->
-  <section id="practice" data-theme="light" class="scroll-mt-header py-section">
+  <section id="practice" data-theme="light" class="scroll-mt-header pt-section">
     <div class="shell">
       <SectionHead label="Cloud in practice" title="Selected work" />
     </div>
@@ -244,6 +245,9 @@ const practice = [
       ))}
     </ul>
   </section>
+
+  <!-- Clients across Cloud, under the work so the proof sits together. Cloud Trade's approved set, which includes Seashells Jurien Bay -->
+  <div class="pt-gutter sm:pt-12"><ClientStrip label="Our clients include" logos={tradeClients} path="/trade/clients" /></div>
 
   <GetStarted
     text="Not sure which part of Cloud you need? Tell us what you're working on and we'll put you in touch with the right team."
