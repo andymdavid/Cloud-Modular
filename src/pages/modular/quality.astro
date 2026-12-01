@@ -18,12 +18,12 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-    { "@type": "ListItem", position: 2, name: "Manufacturing and quality", item: `${site.url}/quality/` },
+    { "@type": "ListItem", position: 2, name: "Manufacturing and quality", item: `${site.url}/modular/quality/` },
   ],
 };
 ---
 
-<RefreshLayout title={title} description={description} canonical="/quality/" structuredData={breadcrumbSchema}>
+<RefreshLayout title={title} description={description} canonical="/modular/quality/" structuredData={breadcrumbSchema}>
   <!-- On phones the intro and the image under it fill the first screen -->
   <div class="intro-screen">
     <PageIntro label="Manufacturing and quality" title="How every module is made and checked" lead="We build every module in our manufacturing facility in Foshan, check it against Australian requirements at each stage and manage its journey to your site." />

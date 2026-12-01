@@ -22,8 +22,8 @@ const schemas = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Cloud Homes", item: `${site.url}/cloud-homes/` },
-      { "@type": "ListItem", position: 3, name: "How it works", item: `${site.url}/cloud-homes/how-it-works/` },
+      { "@type": "ListItem", position: 2, name: "Cloud Homes", item: `${site.url}/modular/cloud-homes/` },
+      { "@type": "ListItem", position: 3, name: "How it works", item: `${site.url}/modular/cloud-homes/how-it-works/` },
     ],
   },
 ];
@@ -34,16 +34,16 @@ const colours = sections.find((section) => section.id === "colour")!;
 const demoItem = homeJourney.find((item) => item.kind === "step" && item.demo) as Extract<JourneyItem, { kind: "step" }>;
 ---
 
-<RefreshLayout title={title} description={description} canonical="/cloud-homes/how-it-works/" structuredData={schemas}>
+<RefreshLayout title={title} description={description} canonical="/modular/cloud-homes/how-it-works/" structuredData={schemas}>
   <!-- On phones the intro and the image under it fill the first screen -->
   <div class="intro-screen mb-section">
     <PageIntro label="Cloud Homes" title="How it works" lead="Getting a Cloud Home is simple. We look after the build, and you decide how to use it.">
-      <a href="/cloud-homes/design/" class="btn mt-10">Design yours</a>
+      <a href="/modular/cloud-homes/design/" class="btn mt-10">Design yours</a>
     </PageIntro>
 
     <div class="wide-row intro-grow" data-reveal>
       <div class="intro-frame aspect-[4/3] overflow-hidden rounded bg-stone sm:aspect-[21/9]">
-        <img src="/cloud-homes/generated/deck.webp" alt="A father on the deck of a Cloud Home 2 Bed at dusk as his daughter shows him a gum leaf, with the living room glowing behind the sliding door" width="2560" height="1429" fetchpriority="high" class="h-full w-full object-cover" style="object-position:62% 60%" />
+        <img src="/modular/cloud-homes/generated/deck.webp" alt="A father on the deck of a Cloud Home 2 Bed at dusk as his daughter shows him a gum leaf, with the living room glowing behind the sliding door" width="2560" height="1429" fetchpriority="high" class="h-full w-full object-cover" style="object-position:62% 60%" />
       </div>
     </div>
   </div>
@@ -79,14 +79,14 @@ const demoItem = homeJourney.find((item) => item.kind === "step" && item.demo) a
 
   <!-- Welcome: the end of the line, full bleed -->
   <section data-theme="dark" class="relative h-[90svh] min-h-[520px] overflow-hidden">
-    <img src="/cloud-homes/generated/living.webp" alt="The living room and kitchen of a Cloud Home 2 Bed in warm evening light" width="2560" height="1717" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+    <img src="/modular/cloud-homes/generated/living.webp" alt="The living room and kitchen of a Cloud Home 2 Bed in warm evening light" width="2560" height="1717" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
     <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_12/0)_45%,rgb(11_11_12/0.6)_100%)]" aria-hidden="true"></div>
     <div class="shell relative flex h-full flex-col justify-end pb-10 sm:pb-14">
       <div class="grid-12 items-end gap-y-6">
         <h2 class="col-span-12 text-hero lg:col-span-8" data-reveal>Welcome home</h2>
         <div class="col-span-12 flex flex-col items-start gap-5 sm:col-span-8 lg:col-span-4 lg:items-end lg:text-right" data-reveal>
           <p class="max-w-[34ch] text-body text-fg/85">We hand over the keys, manuals and warranties, and your home is ready to live in.</p>
-          <a href="/cloud-homes/design/" class="btn">Design yours</a>
+          <a href="/modular/cloud-homes/design/" class="btn">Design yours</a>
         </div>
       </div>
     </div>

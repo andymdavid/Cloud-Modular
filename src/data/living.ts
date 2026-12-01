@@ -82,11 +82,11 @@ export const livingCategories: Category[] = [
 
 export const livingRooms: Room[] = [
   { slug: "living", title: "Living", description: "Sofas, lounge chairs, coffee tables, rugs and lamps.", image: "/trade/products/furniture.webp", width: 1024, height: 1024, interior: false },
-  { slug: "dining", title: "Dining", description: "Dining tables, chairs, sideboards and pendant lights.", image: "/cloud-homes/generated/living.webp", width: 2560, height: 1717, imagePosition: "55% 60%", interior: true },
-  { slug: "bedroom", title: "Bedroom", description: "Beds, mattresses, linen, bedside tables and lamps.", image: "/cloud-homes/generated/bedroom.webp", width: 2560, height: 1717, imagePosition: "40% 50%", interior: true },
+  { slug: "dining", title: "Dining", description: "Dining tables, chairs, sideboards and pendant lights.", image: "/modular/cloud-homes/generated/living.webp", width: 2560, height: 1717, imagePosition: "55% 60%", interior: true },
+  { slug: "bedroom", title: "Bedroom", description: "Beds, mattresses, linen, bedside tables and lamps.", image: "/modular/cloud-homes/generated/bedroom.webp", width: 2560, height: 1717, imagePosition: "40% 50%", interior: true },
   { slug: "kitchen", title: "Kitchen", description: "Stools, pendant lights and appliances.", image: "/interior.webp", width: 1748, height: 900, imagePosition: "30% 60%", interior: true },
   { slug: "bathroom", title: "Bathroom", description: "Tapware and toilet suites.", image: "/trade/projects/bathroom-basin.webp", width: 1920, height: 1280, imagePosition: "35% 60%", interior: true },
-  { slug: "outdoor", title: "Outdoor", description: "Outdoor dining tables and lounge chairs.", image: "/cloud-homes/generated/backyard.webp", width: 2560, height: 1429, interior: true },
+  { slug: "outdoor", title: "Outdoor", description: "Outdoor dining tables and lounge chairs.", image: "/modular/cloud-homes/generated/backyard.webp", width: 2560, height: 1429, interior: true },
 ];
 
 const oat = { name: "Oat", hex: "#D9CFC0" };
@@ -149,7 +149,7 @@ export const livingHero = {
 
 /** The bedroom in the hero, with its products marked (positions as % of the image). */
 export const shopTheRoom = {
-  image: "/cloud-homes/generated/bedroom.webp",
+  image: "/modular/cloud-homes/generated/bedroom.webp",
   width: 2560,
   height: 1717,
   alt: "A bedroom with an upholstered bed in linen, a rust throw, a ceramic lamp, an oak bedside table and a jute rug",

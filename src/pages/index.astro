@@ -1,122 +1,229 @@
 ---
 import RefreshLayout from "@/layouts/RefreshLayout.astro";
 import SectionHead from "@/components/refresh/SectionHead.astro";
-import SplitSection from "@/components/refresh/SplitSection.astro";
 import CardRow from "@/components/refresh/CardRow.astro";
 import MediaCard from "@/components/refresh/MediaCard.astro";
-import FeatureTiles, { type FeatureTile } from "@/components/refresh/FeatureTiles.astro";
-import HomeExplorer from "@/components/refresh/HomeExplorer.astro";
-import FaqSection from "@/components/refresh/FaqSection.astro";
 import GetStarted from "@/components/refresh/GetStarted.astro";
-import { faqItems, projects, sectors, site } from "@/data/site";
+import { brands, parent } from "@/data/brands";
+import { site } from "@/data/site";
+import { tradeHero } from "@/data/trade";
+import { livingHero } from "@/data/living";
 
-const title = "Modular Construction Perth | Prefab Buildings WA | Cloud Modular";
+// Cloud, the parent: what Cloud is, the three brands, and the proof every brand shares. It sits at the root, with
+// each brand under its own section (Design-Docs/masterbrand/03 - Cloud Parent Site Plan.md). The one main action is choosing a brand,
+// so the hero has no button of its own. Facts only from the brands' own pages.
+const title = "Cloud | Modular buildings, trade supply and homewares";
 const description =
-  "Perth-led modular construction. Cloud Modular delivers architecturally designed modular buildings, certified to Australian Standards, for faster delivery and greater certainty.";
+  "Cloud designs and manufactures modular buildings, supplies builders and the trade, and sells furniture and homewares. Cloud Modular, Cloud Trade and Cloud Living.";
 
-// Structured data: the page itself, and the FAQ questions shown on it
-const homeFaqs = faqItems.filter((item) => item.topic === "general" || (item as { alsoOn?: readonly string[] }).alsoOn?.includes("general"));
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: homeFaqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
-  })),
-};
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": `${site.url}/#webpage`,
-  url: site.url,
-  name: title,
-  description,
-  isPartOf: { "@id": `${site.url}/#website` },
-  about: { "@id": `${site.url}/#organization` },
-};
-
-// The Cloud Modular difference: two tiles leading to their own pages
-const features: FeatureTile[] = [
+const cloudBrands = [
   {
-    label: "Manufacturing and quality",
-    title: "How every module is made and checked",
-    href: "/quality/",
-    image: "/Factory-1.webp",
-    width: 1672,
-    height: 941,
-    imagePosition: "center",
+    brand: brands.modular,
+    audience: "Developers, builders and homeowners",
+    body: "Architecturally designed modular buildings for developers and builders, certified to Australian Standards, and Cloud Homes for homeowners.",
+    image: "/projects/jurien-bay-apartments.webp",
+    width: 1054,
+    height: 1492,
   },
   {
-    label: "Why Cloud Modular",
-    title: "Faster, cleaner, more certain",
-    href: "/why-cloud-modular/",
-    image: "/Why-Cloud-Modular.webp",
-    width: 1254,
-    height: 1254,
+    brand: brands.trade,
+    audience: "Builders, developers and the trades",
+    body: "Kitchens, bathrooms, windows and building products for projects across Australia, with manufacturing, inspection and delivery managed for you.",
+    image: "/trade/projects/freestanding-bath.webp",
+    width: 1280,
+    height: 957,
+    imagePosition: "28% center",
+  },
+  {
+    brand: brands.living,
+    audience: "Households",
+    body: "A curated range of contemporary furniture and homewares, sourced through our international manufacturing partners and delivered across Perth.",
+    image: "/modular/cloud-homes/generated/bedroom.webp",
+    width: 2560,
+    height: 1717,
     imagePosition: "center",
+  },
+];
+
+// Hero slides: Cloud first, then each brand's own hero (copy from the brand homes)
+const slides = [
+  {
+    tab: "Cloud",
+    title: 'Modular buildings and <span class="whitespace-nowrap">end-to-end</span> construction procurement.',
+    lead: "We combine Australian industry expertise with international manufacturing, managing the entire process from specification to delivery.",
+    cta: "Our brands",
+    href: "#brands",
+    video: "/media/cloud-hero.mp4",
+    poster: "/cloud-hero-poster.webp",
+  },
+  {
+    tab: "Cloud Modular",
+    title: "Premium modular spaces, built in weeks, not years.",
+    lead: "Architecturally designed, manufactured offsite and certified to Australian Standards.",
+    cta: "Explore Cloud Modular",
+    href: brands.modular.home,
+    video: "/media/cloud-modular-slide.mp4",
+    poster: "/hero-poster.webp",
+  },
+  {
+    tab: "Cloud Trade",
+    title: tradeHero.title,
+    lead: tradeHero.lead,
+    cta: "Explore Cloud Trade",
+    href: brands.trade.home,
+    video: "/media/trade-hero.mp4",
+    poster: "/trade/hero-poster.webp",
+  },
+  {
+    tab: "Cloud Living",
+    title: livingHero.title,
+    lead: livingHero.lead,
+    cta: "Explore Cloud Living",
+    href: brands.living.home,
+    image: "/modular/cloud-homes/generated/bedroom.webp",
+  },
+];
+
+// Cloud in practice: one project from each side of the business
+const practice = [
+  {
+    meta: "Featured project · Cloud Modular",
+    title: "Seashells Jurien Bay",
+    description: "108 modular residences on Western Australia's Turquoise Coast, made in our manufacturing facility in Foshan.",
+    href: "/modular/our-work/seashells-jurien-bay/",
+    image: "/projects/seashells-jurien-bay/aerial.webp",
+    width: 2400,
+    height: 1340,
+  },
+  {
+    meta: "Featured collaboration · Cloud Trade",
+    title: "Griffin Group",
+    description: "Tapware and sanitary ware for Reside on Money, Loft Haus and Como in Perth.",
+    href: "/trade/projects/griffin-group/",
+    image: "/trade/projects/griffin/reside-bathroom.webp",
+    width: 1920,
+    height: 1280,
   },
 ];
 ---
 
-<RefreshLayout title={title} description={description} canonical="/" structuredData={[faqSchema, pageSchema]} overlayHeader>
-  <!-- Hero: full-bleed image, oversized display line bottom-left (Modscape), dark chrome (Graya) -->
-  <section data-hero data-theme="dark" class="relative h-[100svh] min-h-[560px] overflow-hidden">
-    <video
-      src="/media/home-hero.mp4"
-      poster="/hero-poster.webp"
-      width="1920"
-      height="1080"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-      data-hero-video
-      class="hero-media absolute inset-0 h-full w-full object-cover"
-    ></video>
-    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_12/0.55)_0%,rgb(11_11_12/0)_28%,rgb(11_11_12/0)_50%,rgb(11_11_12/0.6)_100%)]" aria-hidden="true"></div>
-    <div class="shell relative flex h-full flex-col justify-end pb-10 sm:pb-14">
-      <div class="grid-12 items-end gap-y-6">
-        <h1 class="col-span-12 text-hero lg:col-span-9">Premium modular spaces, built in weeks, not years.</h1>
-        <div class="col-span-12 flex flex-col items-start gap-5 sm:col-span-8 lg:col-span-3 lg:items-end lg:text-right">
-          <p class="max-w-[34ch] text-body text-fg/85">Architecturally designed, manufactured offsite and certified to Australian Standards.</p>
-          <a href={site.contactHref} class="btn">Enquire now</a>
-        </div>
+<RefreshLayout title={title} description={description} canonical="/" brand="cloud" overlayHeader>
+  <!-- Hero: a slider after olympic.no's home. Four slides (Cloud, then each brand's own hero), each with its own
+       background, heading and button; tabs along the bottom fill as a slide plays, then move to the next. Only the
+       first heading is the h1; the others look the same. Slides 1 and 2 are the interior and the golden-hour exterior
+       of the Modular home film (home-hero.mp4), slowed to fill a slide; slide 2 crossfades into its night shot -->
+  <section data-hero data-theme="dark" data-slider class="relative h-[100svh] min-h-[640px] overflow-hidden">
+    {slides.map((slide, index) => (
+      <div data-slide-media class:list={["hero-slide-media absolute inset-0", { "is-active": index === 0 }]} aria-hidden="true">
+        {slide.video ? (
+          <video src={slide.video} poster={slide.poster} width="1920" height="1080" muted playsinline preload={index === 0 ? "auto" : "none"} autoplay={index === 0} class="h-full w-full object-cover"></video>
+        ) : (
+          <img src={slide.image} alt="" width="2560" height="1717" loading={index === 0 ? "eager" : "lazy"} class="h-full w-full object-cover" />
+        )}
+      </div>
+    ))}
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_12/0.55)_0%,rgb(11_11_12/0)_28%,rgb(11_11_12/0)_50%,rgb(11_11_12/0.65)_100%)]" aria-hidden="true"></div>
+
+    <div class="shell relative flex h-full flex-col justify-end pb-6 sm:pb-8">
+      <div class="grid">
+        {slides.map((slide, index) => {
+          const Heading = index === 0 ? "h1" : "p";
+          return (
+            <div data-slide class:list={["hero-slide grid-12 items-end gap-y-6 [grid-area:1/1]", { "is-active": index === 0 }]} aria-hidden={index === 0 ? undefined : "true"}>
+              <Heading class="col-span-12 text-hero lg:col-span-9" set:html={slide.title} />
+              <div class="col-span-12 flex flex-col items-start gap-5 sm:col-span-8 lg:col-span-3 lg:col-start-10 lg:items-end lg:text-right">
+                <p class="text-body text-fg/85" style="text-wrap:pretty">{slide.lead}</p>
+                <a href={slide.href} class="btn" tabindex={index === 0 ? undefined : -1}>{slide.cta}</a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Tabs: the number above a line that fills while the slide plays, the name below it -->
+      <ul class="mt-10 grid grid-cols-2 gap-x-gap-sm gap-y-5 sm:mt-14 md:grid-cols-4" aria-label="Cloud and its brands">
+        {slides.map((slide, index) => (
+          <li>
+            <button type="button" data-slide-tab class:list={["hero-tab group block w-full text-left", { "is-active": index === 0 }]} aria-current={index === 0 ? "true" : undefined}>
+              <span class="hero-tab-text mb-3 block text-fg/60 transition-colors group-hover:text-fg">{String(index + 1).padStart(2, "0")}.</span>
+              <span class="hero-tab-line relative block h-px bg-fg/25"><span class="hero-tab-fill absolute inset-y-0 left-0 bg-fg"></span></span>
+              <span class="hero-tab-text mt-3 block text-fg/60 transition-colors group-hover:text-fg">{slide.tab}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- About: olympic.no "Olympic in brief". Two blocks, each a title on columns 1-4 and text on 8-11, with an offset
+       pair of images between them (the right one from column 8, the left one lower). About 150vh at desktop -->
+  <section id="about" data-theme="light" class="scroll-mt-header py-section">
+    <div class="shell grid-12 gap-y-8" data-reveal>
+      <h2 class="col-span-12 text-h2 md:col-span-5 lg:col-span-4">Who we are</h2>
+      <div class="col-span-12 space-y-5 text-body text-fg-muted md:col-span-6 md:col-start-7 lg:col-span-4 lg:col-start-8">
+        <p class="text-lead text-fg">
+          Based in Perth, Cloud brings together expertise in modular manufacturing, construction procurement, furniture and
+          homewares.
+        </p>
+        <p>
+          We design and manufacture modular buildings for developers, builders and private clients, manage the procurement
+          and supply of building products for the construction industry, and offer a curated range of contemporary
+          furniture and homewares.
+        </p>
+        <p>
+          Through established international manufacturing partnerships and local engineering and design expertise, we give
+          our clients access to more cost-effective ways of building and procuring products and materials.
+        </p>
+      </div>
+    </div>
+
+    <div class="shell grid-12 mt-16 items-start gap-y-6 md:mt-[8vw]">
+      <div class="col-span-12 aspect-[558/594] overflow-hidden rounded bg-stone md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8" data-reveal>
+        <img src="/projects/seashells-jurien-bay/street.webp" alt="" width="1672" height="941" loading="lazy" class="h-full w-full object-cover" />
+      </div>
+      <div class="col-span-12 aspect-[394/594] w-[89%] overflow-hidden rounded bg-stone max-md:hidden md:col-span-5 md:row-start-1 md:mt-[14.5vw] lg:col-span-4" data-reveal>
+        <img src="/projects/capel-village/bush.webp" alt="" width="1800" height="1004" loading="lazy" class="h-full w-full object-cover" style="object-position:30% center" />
+      </div>
+    </div>
+
+    <div class="shell grid-12 mt-16 gap-y-8 md:mt-[8vw]" data-reveal>
+      <h2 class="col-span-12 text-h2 md:col-span-5 lg:col-span-4">How we work</h2>
+      <div class="col-span-12 space-y-5 text-body text-fg-muted md:col-span-6 md:col-start-7 lg:col-span-4 lg:col-start-8">
+        <p>
+          Our team manages the entire process, from design and specification through to manufacturing, quality assurance,
+          certification and delivery. This gives our clients greater certainty over costs, quality and lead times.
+        </p>
+        <p>
+          Some of our projects include Seashells Jurien Bay, a beachfront development of 108 modular residences on Western
+          Australia's Turquoise Coast. Our trade business has supplied bathroom cabinetry, tapware and toilets for 980
+          bathrooms at Roy Hill (now Hancock Iron Ore), as well as tapware and sanitaryware for Griffin Group's
+          developments in Perth.
+        </p>
+        <p>Cloud is part of <a href={parent.href} class="underline underline-offset-2 hover:text-fg">MVP Group</a>.</p>
       </div>
     </div>
   </section>
 
-  <!-- About: split section, first after the full-bleed hero, so no divider and a short top pad -->
-  <SplitSection id="about" label="About Cloud Modular" rule={false} spacing="tight">
-    <p class="text-about">
-      Cloud Modular offers clarity and certainty to a changing construction landscape. Labour shortages, rising costs and tighter compliance make traditional builds harder to deliver predictably. We partner with leading architectural, engineering and procurement teams to take a more controlled approach, with clear design, offsite manufacturing and assured compliance from the start.
-    </p>
-    <a href="/about/" class="btn mt-10">Our story</a>
-  </SplitSection>
-
-  <!-- Projects (olympic.no "Navigating with insight"): three cards whose images match the Sectors cards' height
-       at every width (4:5 in the swipe row; 13:15 at a third of the row from lg = a 3.25th of the row at 4:5) -->
-  <section id="projects" data-theme="light" class="scroll-mt-header pb-section">
+  <!-- The three brands: the page's main action -->
+  <section id="brands" data-theme="light" class="scroll-mt-header pb-section">
     <div class="shell">
-      <SectionHead label="Projects" title="Selected work">
-        <a slot="actions" href="/our-work/" class="btn">All projects</a>
-      </SectionHead>
+      <SectionHead label="Our brands" title="How to work with us" />
     </div>
 
-    <CardRow label="Projects" class="mt-12 sm:mt-16">
-      {projects.map((project, index) => (
+    <CardRow label="Our brands" class="mt-12 sm:mt-16">
+      {cloudBrands.map((item, index) => (
         <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
           <MediaCard
-            href="/our-work/"
-            href={`/our-work/${project.slug}/`}
-            image={project.image}
-            alt={project.imageAlt}
-            imagePosition={project.imagePosition}
-            tag={project.sector}
-            meta={project.location}
-            title={project.name}
+            href={item.brand.home}
+            image={item.image}
+            alt=""
+            width={item.width}
+            height={item.height}
+            imagePosition={item.imagePosition ?? "center"}
+            tag={item.brand.descriptor}
+            meta={item.audience}
+            title={item.brand.name}
+            description={item.body}
             ratio="aspect-[4/5] lg:aspect-[13/15]"
           />
         </li>
@@ -124,82 +231,138 @@ const features: FeatureTile[] = [
     </CardRow>
   </section>
 
-  <!-- How it's made: copy left, a live 3D model of one home right; opens to a full-screen view with all tools -->
-  <HomeExplorer />
-
-  <!-- The Cloud Modular difference: centred heading, then two feature tiles leading to their own pages -->
-  <section id="difference" data-theme="light" class="scroll-mt-header pb-section">
+  <!-- Cloud in practice: a project and a trade collaboration -->
+  <section id="practice" data-theme="light" class="scroll-mt-header py-section">
     <div class="shell">
-      <SectionHead label="The Cloud Modular difference" title="Certainty, built in" align="center" />
+      <SectionHead label="Cloud in practice" title="Selected work" />
     </div>
-    <FeatureTiles items={features} class="mt-section-sm" />
-  </section>
-
-  <!-- Sectors carousel -->
-  <section id="sectors" data-theme="light" class="scroll-mt-header pb-section" data-carousel>
-    <div class="shell">
-      <SectionHead label="Sectors" title="One system, many sectors" intro="Our system adapts across commercial, residential, civic and specialist asset classes, giving clients a faster and more controlled path to delivery.">
-        <Fragment slot="actions">
-          <button type="button" class="icon-btn" data-carousel-prev aria-label="Previous sectors" disabled>
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 2.5 4 7l4.5 4.5" stroke="currentColor" stroke-width="1.2" /></svg>
-          </button>
-          <button type="button" class="icon-btn" data-carousel-next aria-label="Next sectors">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.5 2.5 10 7l-4.5 4.5" stroke="currentColor" stroke-width="1.2" /></svg>
-          </button>
-        </Fragment>
-      </SectionHead>
-    </div>
-
-    <CardRow label="Sectors" variant="carousel" class="mt-10 sm:mt-12">
-      {sectors.map((sector, index) => (
+    <ul class="wide-row mt-12 grid gap-gap-sm sm:mt-16 md:grid-cols-2">
+      {practice.map((item, index) => (
         <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
-          <MediaCard
-            image={sector.image}
-            alt={sector.title}
-            width={928}
-            height={1232}
-            meta={String(index + 1).padStart(2, "0")}
-            title={sector.label}
-            description={sector.description}
-            size="compact"
-          />
+          <MediaCard href={item.href} image={item.image} alt="" width={item.width} height={item.height} meta={item.meta} title={item.title} description={item.description} size="feature" ratio="aspect-[4/3]" />
         </li>
       ))}
-    </CardRow>
+    </ul>
   </section>
 
-  <!-- FAQ: this page's questions (projects and delivery); the full list lives at /faq/ -->
-  <FaqSection id="faq" topic="general" />
-
-  <!-- Closing call to action, as on every page -->
-  <GetStarted />
+  <GetStarted
+    text="Not sure which part of Cloud you need? Tell us what you're working on and we'll put you in touch with the right team."
+    actions={[{ label: "Contact us", href: site.contactHref }]}
+  />
 </RefreshLayout>
 
+<script>
+  // Hero slider. Every slide lasts 8 seconds; its film starts from the beginning when the slide appears, and the
+  // tab's line fills from the moment it plays. A tab jumps to its slide. With reduced motion nothing plays or advances.
+  const root = document.querySelector<HTMLElement>("[data-slider]");
+  if (root) {
+    const media = [...root.querySelectorAll<HTMLElement>("[data-slide-media]")];
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-slide-tab]")];
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DURATION = 8000;
+    let current = 0;
+    let timer = 0;
+    if (still) root.classList.add("is-still");
+
+    const advance = (index: number, ms: number) => {
+      if (index !== current) return;
+      tabs[index].style.setProperty("--slide-duration", `${ms}ms`);
+      tabs[index].classList.remove("is-playing");
+      void tabs[index].offsetWidth;
+      tabs[index].classList.add("is-playing");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => show(current + 1), ms);
+    };
+
+    const show = (next: number) => {
+      current = (next + slides.length) % slides.length;
+      window.clearTimeout(timer);
+      [media, slides, tabs].forEach((list) => list.forEach((el, i) => el.classList.toggle("is-active", i === current)));
+      slides.forEach((el, i) => {
+        el.toggleAttribute("aria-hidden", i !== current);
+        el.querySelectorAll("a").forEach((a) => (i === current ? a.removeAttribute("tabindex") : a.setAttribute("tabindex", "-1")));
+      });
+      tabs.forEach((tab, i) => {
+        tab.classList.remove("is-playing");
+        if (i === current) tab.setAttribute("aria-current", "true");
+        else tab.removeAttribute("aria-current");
+      });
+      media.forEach((el, i) => {
+        const video = el.querySelector("video");
+        if (video && i !== current) video.pause();
+      });
+      if (still) return;
+      const index = current;
+      const video = media[index].querySelector("video");
+      if (!video) {
+        advance(index, DURATION);
+        return;
+      }
+      video.loop = false;
+      video.preload = "auto";
+      video.currentTime = 0;
+      video.addEventListener("playing", () => advance(index, DURATION), { once: true });
+      video.play().catch(() => advance(index, DURATION));
+    };
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i)));
+    if (still) media[0].querySelector("video")?.pause();
+    show(0);
+  }
+</script>
+
 <style>
-  /* The hero video eases in: a slow settle from a slight zoom */
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-media {
-      animation: hero-settle 2.4s var(--ease-out) both;
+  .hero-slide-media {
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-standard, ease);
+  }
+  .hero-slide-media.is-active {
+    opacity: 1;
+  }
+  .hero-slide {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s, visibility 0s;
+  }
+  .hero-tab.is-active .hero-tab-text {
+    color: rgb(var(--fg));
+  }
+  /* The tab text: the mono label at olympic.no's pagination size */
+  .hero-tab-text {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    line-height: 1.3;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .hero-tab-fill {
+    width: 0;
+  }
+  .hero-tab.is-playing .hero-tab-fill {
+    animation: hero-fill var(--slide-duration) linear forwards;
+  }
+  .is-still .hero-tab.is-active .hero-tab-fill {
+    width: 100%;
+  }
+  @keyframes hero-fill {
+    to {
+      width: 100%;
     }
   }
-
-  @keyframes hero-settle {
-    from {
-      transform: scale(1.06);
-      opacity: 0.6;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-slide.is-active,
+    .hero-slide-media {
+      transition: none;
+      transform: none;
     }
   }
 </style>
-
-<script>
-  // Hold the hero video on its poster frame for visitors who prefer reduced motion
-  const heroVideo = document.querySelector<HTMLVideoElement>("[data-hero-video]");
-  if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroVideo.removeAttribute("autoplay");
-    heroVideo.pause();
-  }
-</script>

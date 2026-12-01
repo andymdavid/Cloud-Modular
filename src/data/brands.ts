@@ -43,35 +43,95 @@ export interface Brand {
 }
 
 export const brands = {
+  // The parent: the bare CLOUD wordmark, routing to the three brands. It takes the root; each brand has its own section.
+  cloud: {
+    name: "Cloud",
+    home: "/",
+    cta: { label: "Contact us", href: site.contactHref },
+    menuPrompt: "Tell us what you're working on",
+    menu: [
+      {
+        label: "Our brands",
+        links: [
+          { label: "Cloud Modular", href: "/modular/" },
+          { label: "Cloud Trade", href: "/trade/" },
+          { label: "Cloud Living", href: "/living/" },
+        ],
+      },
+      {
+        label: "Company",
+        links: [
+          { label: "About", href: "/#about" },
+          { label: "Projects", href: "/modular/our-work/" },
+          { label: "Manufacturing & Quality", href: "/modular/quality/" },
+        ],
+      },
+      {
+        label: "Help",
+        links: [{ label: "Contact", href: site.contactHref }],
+      },
+    ],
+    footer: {
+      blurb: "Modular buildings, supply for the trade, and furniture and homewares for the home.",
+      groups: [
+        {
+          label: "Our brands",
+          links: [
+            { label: "Cloud Modular", href: "/modular/" },
+            { label: "Cloud Trade", href: "/trade/" },
+            { label: "Cloud Living", href: "/living/" },
+          ],
+        },
+        {
+          label: "Company",
+          links: [
+            { label: "Home", href: "/" },
+            { label: "About", href: "/#about" },
+            { label: "Projects", href: "/modular/our-work/" },
+            { label: "Manufacturing & Quality", href: "/modular/quality/" },
+          ],
+        },
+        {
+          label: "Contact",
+          links: [
+            { label: "Contact Us", href: site.contactHref },
+            { label: "LinkedIn", href: site.linkedIn, external: true },
+          ],
+        },
+      ],
+      prompt: "Not sure where to start? Tell us what you're working on and we'll put you in touch with the right team.",
+      actions: [{ label: "Contact us", href: site.contactHref }],
+    },
+  },
   modular: {
     name: "Cloud Modular",
     descriptor: "Modular",
-    home: "/",
+    home: "/modular/",
     cta: { label: "Get started", href: site.startHref },
     menuPrompt: "Let’s talk about your next project",
     menu: [
       {
         label: "Work",
         links: [
-          { label: "Cloud Homes", href: "/cloud-homes/" },
-          { label: "How Cloud Homes Work", href: "/cloud-homes/how-it-works/" },
-          { label: "Our Work", href: "/our-work/" },
-          { label: "Sectors", href: "/#sectors" },
+          { label: "Cloud Homes", href: "/modular/cloud-homes/" },
+          { label: "How Cloud Homes Work", href: "/modular/cloud-homes/how-it-works/" },
+          { label: "Our Work", href: "/modular/our-work/" },
+          { label: "Sectors", href: "/modular/#sectors" },
         ],
       },
       {
         label: "Company",
         links: [
-          { label: "Our Approach", href: "/our-approach/" },
-          { label: "Manufacturing & Quality", href: "/quality/" },
-          { label: "Why Cloud Modular", href: "/why-cloud-modular/" },
-          { label: "About", href: "/about/" },
+          { label: "Our Approach", href: "/modular/our-approach/" },
+          { label: "Manufacturing & Quality", href: "/modular/quality/" },
+          { label: "Why Cloud Modular", href: "/modular/why-cloud-modular/" },
+          { label: "About", href: "/modular/about/" },
         ],
       },
       {
         label: "Help",
         links: [
-          { label: "FAQ", href: "/faq/" },
+          { label: "FAQ", href: "/modular/faq/" },
           { label: "Contact", href: site.contactHref },
         ],
       },
@@ -82,29 +142,29 @@ export const brands = {
         {
           label: "Company",
           links: [
-            { label: "Home", href: "/" },
-            { label: "About", href: "/about/" },
-            { label: "Our Work", href: "/our-work/" },
-            { label: "Partner With Us", href: "/partner-with-us/" },
+            { label: "Home", href: "/modular/" },
+            { label: "About", href: "/modular/about/" },
+            { label: "Our Work", href: "/modular/our-work/" },
+            { label: "Partner With Us", href: "/modular/partner-with-us/" },
           ],
         },
         {
           label: "Explore",
           links: [
-            { label: "Cloud Homes", href: "/cloud-homes/" },
-            { label: "How Cloud Homes Work", href: "/cloud-homes/how-it-works/" },
-            { label: "Projects", href: "/our-work/" },
-            { label: "How It's Made", href: "/#explore" },
-            { label: "Sectors", href: "/#sectors" },
+            { label: "Cloud Homes", href: "/modular/cloud-homes/" },
+            { label: "How Cloud Homes Work", href: "/modular/cloud-homes/how-it-works/" },
+            { label: "Projects", href: "/modular/our-work/" },
+            { label: "How It's Made", href: "/modular/#explore" },
+            { label: "Sectors", href: "/modular/#sectors" },
           ],
         },
         {
           label: "Why Cloud Modular",
           links: [
-            { label: "Manufacturing & Quality", href: "/quality/" },
-            { label: "Why Cloud Modular", href: "/why-cloud-modular/" },
-            { label: "Our Approach", href: "/our-approach/" },
-            { label: "FAQ", href: "/faq/" },
+            { label: "Manufacturing & Quality", href: "/modular/quality/" },
+            { label: "Why Cloud Modular", href: "/modular/why-cloud-modular/" },
+            { label: "Our Approach", href: "/modular/our-approach/" },
+            { label: "FAQ", href: "/modular/faq/" },
           ],
         },
         {
@@ -118,7 +178,7 @@ export const brands = {
       prompt: "Have a project in mind? Tell us about it and we’ll show you how modular can deliver it.",
       actions: [
         { label: "Enquire now", href: site.contactHref },
-        { label: "Partner with us", href: "/partner-with-us/" },
+        { label: "Partner with us", href: "/modular/partner-with-us/" },
       ],
     },
   },
@@ -310,8 +370,8 @@ export type BrandId = keyof typeof brands;
 // The Cloud sites, in the order every footer and menu lists them.
 export const family: BrandId[] = ["modular", "trade", "living"];
 
-// The masterbrand over the three sites, named in every footer. It links to the group home once that has an address.
-export const masterbrand: { name: string; href?: string } = { name: "Made by Cloud" };
+// The parent over the three sites, named first in every footer and menu line, linking to the Cloud home.
+export const masterbrand: { name: string; href?: string } = { name: "Cloud", href: "/" };
 
 // The parent company, credited beside the copyright in every footer.
 export const parent = { name: "MVP Group", href: "https://www.mvpgroup.group/" };

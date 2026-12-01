@@ -34,33 +34,34 @@ export interface ReviewSection {
 export const reviewUpdated = "3 November 2026";
 
 export const pageNames: Record<string, string> = {
-  "/": "Home",
-  "/about/": "About",
-  "/our-approach/": "Our approach",
-  "/why-cloud-modular/": "Why Cloud Modular",
-  "/quality/": "Manufacturing and quality",
-  "/partner-with-us/": "Partner with us",
-  "/contact/": "Contact",
-  "/faq/": "FAQ",
-  "/cloud-homes/": "Cloud Homes",
-  "/cloud-homes/design/": "Design tool",
-  "/cloud-homes/availability/": "Confirm availability",
-  "/cloud-homes/how-it-works/": "How Cloud Homes work",
-  "/our-work/seashells-jurien-bay/": "Seashells Jurien Bay",
-  "/our-work/capel-village/": "Capel Village",
-  "/our-work/25-on-rowland-and-forrest/": "25 On Rowland and Forrest",
+  "/": "Cloud home",
+  "/modular/": "Cloud Modular home",
+  "/modular/about/": "About",
+  "/modular/our-approach/": "Our approach",
+  "/modular/why-cloud-modular/": "Why Cloud Modular",
+  "/modular/quality/": "Manufacturing and quality",
+  "/modular/partner-with-us/": "Partner with us",
+  "/modular/contact/": "Contact",
+  "/modular/faq/": "FAQ",
+  "/modular/cloud-homes/": "Cloud Homes",
+  "/modular/cloud-homes/design/": "Design tool",
+  "/modular/cloud-homes/availability/": "Confirm availability",
+  "/modular/cloud-homes/how-it-works/": "How Cloud Homes work",
+  "/modular/our-work/seashells-jurien-bay/": "Seashells Jurien Bay",
+  "/modular/our-work/capel-village/": "Capel Village",
+  "/modular/our-work/25-on-rowland-and-forrest/": "25 On Rowland and Forrest",
   "/privacy-policy/": "Privacy Policy",
   "/terms/": "Terms of Use",
 };
 
-const CH = "/cloud-homes/";
-const DESIGN = "/cloud-homes/design/";
-const HOW = "/cloud-homes/how-it-works/";
-const Q = "/quality/";
-const APPROACH = "/our-approach/";
-const SEASHELLS = "/our-work/seashells-jurien-bay/";
-const CAPEL = "/our-work/capel-village/";
-const ROWLAND = "/our-work/25-on-rowland-and-forrest/";
+const CH = "/modular/cloud-homes/";
+const DESIGN = "/modular/cloud-homes/design/";
+const HOW = "/modular/cloud-homes/how-it-works/";
+const Q = "/modular/quality/";
+const APPROACH = "/modular/our-approach/";
+const SEASHELLS = "/modular/our-work/seashells-jurien-bay/";
+const CAPEL = "/modular/our-work/capel-village/";
+const ROWLAND = "/modular/our-work/25-on-rowland-and-forrest/";
 
 export const reviewSections: ReviewSection[] = [
   {
@@ -72,13 +73,13 @@ export const reviewSections: ReviewSection[] = [
       { id: "P2", priority: "high", says: `**2 Bed from $190,000**`, question: `What is the real from price?`, at: [{ path: CH, find: "From $190,000" }, { path: DESIGN, find: "From $190,000" }] },
       { id: "P3", priority: "high", says: `**4 Bed from $350,000**`, question: `What is the real from price?`, at: [{ path: CH, find: "From $350,000" }, { path: DESIGN, find: "From $350,000" }] },
       { id: "P4", priority: "high", says: `Hero line: "One, two and four bedroom homes **from $150,000**, delivered across Australia"`, question: `Follows P1. Does "delivered across Australia" hold at that price, or is delivery extra? (See P6.)`, at: [{ path: CH, find: "One, two and four bedroom homes from" }] },
-      { id: "P5", priority: "high", says: `"The from price is for the home with its **standard inclusions**."`, question: `What does the from price cover? Does it include GST? Design and approvals? Engineering? Footings? Crane? Installation and connection?`, at: [{ path: "/faq/", find: "The from price is for the home with its standard inclusions" }] },
-      { id: "P6", priority: "high", says: `"**Delivery, site works and any extras** depend on your site and your choices, so your proposal sets out the full price."`, question: `Confirm that delivery is excluded from the from price. Can we give a typical range for delivery and site works so buyers aren't surprised?`, at: [{ path: CH, find: "Delivery, site works and any extras depend on your site" }, { path: "/faq/", find: "Delivery, site works and any extras depend on your site" }] },
+      { id: "P5", priority: "high", says: `"The from price is for the home with its **standard inclusions**."`, question: `What does the from price cover? Does it include GST? Design and approvals? Engineering? Footings? Crane? Installation and connection?`, at: [{ path: "/modular/faq/", find: "The from price is for the home with its standard inclusions" }] },
+      { id: "P6", priority: "high", says: `"**Delivery, site works and any extras** depend on your site and your choices, so your proposal sets out the full price."`, question: `Confirm that delivery is excluded from the from price. Can we give a typical range for delivery and site works so buyers aren't surprised?`, at: [{ path: CH, find: "Delivery, site works and any extras depend on your site" }, { path: "/modular/faq/", find: "Delivery, site works and any extras depend on your site" }] },
       { id: "P7", priority: "med", says: `Extras are priced in the proposal with no listed price: stone benchtops, roller blinds, plantation shutters, ceiling fans, accessible bathroom fittings`, question: `Do we offer all five? Should any carry a listed price?`, at: [{ path: DESIGN, find: "Tell us what you would like, and we will price it" }, { path: CH, find: "Options and extras" }] },
       { id: "P8", priority: "med", says: `Solar panels and a home battery are shown as **options**, not inclusions`, question: `Confirm they are options. The 1 and 2 Bed drawings show solar, a battery and air conditioning as drawn.`, at: [{ path: CH, find: "Options and extras" }] },
       { id: "P9", priority: "med", says: `The design tool shows the same price whatever the buyer picks (no price for cladding, colours, solar, battery and so on)`, question: `Are all the choices really the same price? If solar, battery or timber-look cladding cost more, we should show it or say so.`, at: [{ path: DESIGN, find: "Price breakdown for your Cloud Home" }] },
       { id: "P10", priority: "med", says: `Disclaimer: "Homes, finishes, options and prices shown here are indicative and may change … Nothing on this page is an offer."`, question: `Is this wording acceptable, or does it need a legal review?`, at: [{ path: DESIGN, find: "Nothing on this page is an offer" }] },
-      { id: "P11", priority: "low", says: `"Share your site address so we can … **refine the estimate** for your home."`, question: `Do we call it an estimate, a from price or a quote? Keep the language consistent.`, at: [{ path: "/cloud-homes/availability/", find: "refine the estimate for your home" }] },
+      { id: "P11", priority: "low", says: `"Share your site address so we can … **refine the estimate** for your home."`, question: `Do we call it an estimate, a from price or a quote? Keep the language consistent.`, at: [{ path: "/modular/cloud-homes/availability/", find: "refine the estimate for your home" }] },
     ],
   },
   {
@@ -109,14 +110,14 @@ export const reviewSections: ReviewSection[] = [
     title: "Cloud Homes process, delivery and approvals",
     items: [
       { id: "D2", priority: "med", says: `Are Cloud Homes designed for **cyclone regions** C and D? The general site says we deliver in cyclone regions.`, question: `Can a buyer in Broome or Karratha order the standard home, or does it need upgrading at extra cost?`, at: [{ path: Q, find: "In cyclone regions C and D" }] },
-      { id: "D3", priority: "med", says: `"Like any new home it needs a **building permit**, and some sites also need planning approval. **We provide the drawings and documents** your approvals need."`, question: `Confirm. Who pays the approval fees, and are they in the price?`, at: [{ path: "/faq/", find: "Like any new home it needs a building permit" }] },
+      { id: "D3", priority: "med", says: `"Like any new home it needs a **building permit**, and some sites also need planning approval. **We provide the drawings and documents** your approvals need."`, question: `Confirm. Who pays the approval fees, and are they in the price?`, at: [{ path: "/modular/faq/", find: "Like any new home it needs a building permit" }] },
       { id: "D4", priority: "high", says: `"The **registered builder** lodges the building permit." "The builder completes the finishing works."`, question: `Who is the registered builder on a Cloud Home: Cloud Modular, a partner builder, or the buyer's own? Who does the buyer sign the contract with? This affects home indemnity insurance and statutory warranties (see Q10).`, at: [{ path: HOW, find: "the registered builder lodges the building permit" }] },
-      { id: "D5", priority: "high", says: `The four steps: design yours, then site review and proposal, then approvals and manufacture, then delivery and handover`, question: `Is this the real sales flow? Is there a **deposit**, and at what stage? When is the price fixed?`, at: [{ path: CH, find: "Your Cloud Home in four steps" }, { path: "/cloud-homes/availability/", find: "What happens next" }] },
+      { id: "D5", priority: "high", says: `The four steps: design yours, then site review and proposal, then approvals and manufacture, then delivery and handover`, question: `Is this the real sales flow? Is there a **deposit**, and at what stage? When is the price fixed?`, at: [{ path: CH, find: "Your Cloud Home in four steps" }, { path: "/modular/cloud-homes/availability/", find: "What happens next" }] },
       { id: "D6", priority: "med", says: `"Once you accept it, we get started."`, question: `What does acceptance involve: a contract, a deposit or a design fee?`, at: [{ path: HOW, find: "Once you accept it, we get started" }] },
       { id: "D7", priority: "med", says: `Shipping: "to the nearest suitable port and cleared through customs and biosecurity. It then travels by road to your site."`, question: `Confirm for single homes. Are they shipped one at a time or consolidated? That affects lead time.`, at: [{ path: HOW, find: "It then travels by road to your site" }] },
       { id: "D8", priority: "med", says: `"Your home arrives … and is **craned onto its footings**." "Including access for delivery and the crane."`, question: `Is every Cloud Home craned? What site access does a buyer need? Can we reach a typical suburban backyard behind a house?`, at: [{ path: HOW, find: "is craned onto its footings" }, { path: HOW, find: "including access for delivery and the crane" }] },
       { id: "D9", priority: "high", says: `No durations are given anywhere for Cloud Homes`, question: `Can we give a typical time from order to keys? Buyers will ask first.`, at: [{ path: HOW, find: "From your design to your keys" }] },
-      { id: "D10", priority: "low", says: `Design enquiry thank-you: "We will check your site and come back to you to talk through your design."`, question: `Who responds, and how quickly?`, at: [{ path: "/cloud-homes/availability/" }] },
+      { id: "D10", priority: "low", says: `Design enquiry thank-you: "We will check your site and come back to you to talk through your design."`, question: `Who responds, and how quickly?`, at: [{ path: "/modular/cloud-homes/availability/" }] },
       { id: "X5", priority: "med", says: `"Ready to move in" against site works and delivery being excluded from the price`, question: `Settled by the answers to H17 and P6.`, at: [{ path: CH, find: "ready to move in" }] },
     ],
   },
@@ -127,13 +128,13 @@ export const reviewSections: ReviewSection[] = [
       { id: "C1", priority: "med", says: `"Our production capability gives us access to **more than 450,000 square metres** of dedicated manufacturing facilities"`, question: `Confirm. This is from the 2026 Capability Statement.`, at: [{ path: Q, find: "more than 450,000 square metres" }] },
       { id: "C2", priority: "high", says: `"That capability has delivered projects from design to installation in **Shenzhen, Hong Kong, Melbourne, Saipan and Auckland**." Also the stat "**5** markets with delivered projects".`, question: `These are the manufacturer's projects, not Cloud Modular's. Are we happy with the wording, given that a customer may read them as our own track record? Can we back them up if asked?`, at: [{ path: Q, find: "Shenzhen, Hong Kong, Melbourne, Saipan and Auckland" }] },
       { id: "C3", priority: "low", says: `"Established procurement and production relationships help us control lead times, certification and quality"`, question: `Confirm.`, at: [{ path: Q, find: "Established procurement and production relationships" }] },
-      { id: "C4", priority: "high", says: `"**2** Offices: Perth and Foshan". The Foshan address is listed as an office: 3F, 48L, No. 26 Lang Bao West Road, Foshan.`, question: `Is this Cloud Modular's own office or the factory's address? If it's the factory's, it may conflict with keeping the manufacturer confidential.`, at: [{ path: "/why-cloud-modular/", find: "Offices: Perth and Foshan" }, { path: "/contact/", find: "Lang Bao West Road" }] },
-      { id: "C5", priority: "med", says: `"Perth-led modular construction." Based at **10 Davenport Street, Karrinyup WA 6018**.`, question: `Confirm the address and whether visitors can come to it.`, at: [{ path: "/contact/", find: "10 Davenport Street" }] },
-      { id: "C6", priority: "low", says: `Hours: **Monday to Friday, 9am to 5pm AWST**`, question: `Confirm.`, at: [{ path: "/contact/", find: "9am - 5pm AWST" }] },
-      { id: "C7", priority: "med", says: `All enquiries go to **nigel@cloudmodular.com.au**, shown on the site and the default for the forms`, question: `Do we want a shared address (hello@ or enquiries@) instead of a personal one?`, at: [{ path: "/contact/", find: "nigel@cloudmodular.com.au" }] },
-      { id: "C8", priority: "low", says: `LinkedIn: linkedin.com/company/cloudmodular`, question: `Confirm it's ours and active.`, at: [{ path: "/contact/", find: "Cloud Modular on LinkedIn" }] },
-      { id: "C9", priority: "med", says: `"We deliver nationally, with **no minimum project size**."`, question: `Confirm there's no minimum project size.`, at: [{ path: "/partner-with-us/", find: "with no minimum project size" }] },
-      { id: "C10", priority: "med", says: `"**6** sectors we design and build for": commercial, multi-residential, healthcare and aged care, education and community, infrastructure, hotels and accommodation`, question: `Our projects are residential, over-55s and mixed use. Are we comfortable claiming the other sectors? "Built to **Australian healthcare standards**" and infrastructure "transit facilities" are the riskiest.`, at: [{ path: "/why-cloud-modular/", find: "Sectors we design and build for" }, { path: "/", find: "One system, many sectors" }] },
+      { id: "C4", priority: "high", says: `"**2** Offices: Perth and Foshan". The Foshan address is listed as an office: 3F, 48L, No. 26 Lang Bao West Road, Foshan.`, question: `Is this Cloud Modular's own office or the factory's address? If it's the factory's, it may conflict with keeping the manufacturer confidential.`, at: [{ path: "/modular/why-cloud-modular/", find: "Offices: Perth and Foshan" }, { path: "/modular/contact/", find: "Lang Bao West Road" }] },
+      { id: "C5", priority: "med", says: `"Perth-led modular construction." Based at **10 Davenport Street, Karrinyup WA 6018**.`, question: `Confirm the address and whether visitors can come to it.`, at: [{ path: "/modular/contact/", find: "10 Davenport Street" }] },
+      { id: "C6", priority: "low", says: `Hours: **Monday to Friday, 9am to 5pm AWST**`, question: `Confirm.`, at: [{ path: "/modular/contact/", find: "9am - 5pm AWST" }] },
+      { id: "C7", priority: "med", says: `All enquiries go to **nigel@cloudmodular.com.au**, shown on the site and the default for the forms`, question: `Do we want a shared address (hello@ or enquiries@) instead of a personal one?`, at: [{ path: "/modular/contact/", find: "nigel@cloudmodular.com.au" }] },
+      { id: "C8", priority: "low", says: `LinkedIn: linkedin.com/company/cloudmodular`, question: `Confirm it's ours and active.`, at: [{ path: "/modular/contact/", find: "Cloud Modular on LinkedIn" }] },
+      { id: "C9", priority: "med", says: `"We deliver nationally, with **no minimum project size**."`, question: `Confirm there's no minimum project size.`, at: [{ path: "/modular/partner-with-us/", find: "with no minimum project size" }] },
+      { id: "C10", priority: "med", says: `"**6** sectors we design and build for": commercial, multi-residential, healthcare and aged care, education and community, infrastructure, hotels and accommodation`, question: `Our projects are residential, over-55s and mixed use. Are we comfortable claiming the other sectors? "Built to **Australian healthcare standards**" and infrastructure "transit facilities" are the riskiest.`, at: [{ path: "/modular/why-cloud-modular/", find: "Sectors we design and build for" }, { path: "/modular/", find: "One system, many sectors" }] },
       { id: "C11", priority: "high", says: `"**One accountable team** across Perth and Foshan." "One team **carries the risk**." "Cloud Modular is your **one point of contact**."`, question: `These are contractual claims. Do our contracts actually put the delivery risk on Cloud Modular?`, at: [{ path: APPROACH, find: "One accountable team across Perth and Foshan" }, { path: APPROACH, find: "one team carries the risk" }] },
     ],
   },
@@ -148,10 +149,10 @@ export const reviewSections: ReviewSection[] = [
       { id: "A5", priority: "low", says: `"We report progress to you throughout."`, question: `How do we report: photos, reports, a portal?`, at: [{ path: APPROACH, find: "Manufacture in Foshan" }] },
       { id: "A6", priority: "high", says: `Design and deliver: "we **appoint and manage** the architect, engineer, building surveyor and builder"`, question: `Confirm the contract model. In WA, the party contracting to deliver building work generally has to be a registered building contractor. Who is the head contractor?`, at: [{ path: APPROACH, find: "we appoint and manage the architect, engineer, building surveyor and builder" }] },
       { id: "A7", priority: "med", says: `Early involvement, Supply to your builder and Tender response are offered as routes`, question: `Do we offer all four routes today?`, at: [{ path: APPROACH, find: "Start where it suits you" }] },
-      { id: "A8", priority: "high", says: `"Who holds the building permit? The registered builder."`, question: `Same question as D4 and A6.`, at: [{ path: "/faq/", find: "Who holds the building permit?" }] },
+      { id: "A8", priority: "high", says: `"Who holds the building permit? The registered builder."`, question: `Same question as D4 and A6.`, at: [{ path: "/modular/faq/", find: "Who holds the building permit?" }] },
       { id: "A9", priority: "med", says: `Who-does-what matrix (about 20 tasks): for example the **engineer** leads the "site survey and soil report", the **architect** leads planning approval, the **building surveyor** leads design compliance and "final inspection and occupancy", Cloud Modular leads crane lifts and installation, and the builder leads service connections`, question: `Go through it line by line. Some assignments are guesses (a land surveyor and a geotechnical engineer normally do the survey and soil report).`, at: [{ path: APPROACH, find: "Every role, stage by stage" }] },
-      { id: "A10", priority: "med", says: `Steps after an enquiry: we get back to you, then a first conversation, then a site and brief review, then a **proposal with an indicative cost** and programme`, question: `Confirm. Is there a fee for feasibility or the proposal?`, at: [{ path: "/partner-with-us/", find: "From first call to proposal" }] },
-      { id: "A11", priority: "low", says: `"We read every enquiry and come back to you."`, question: `Do we commit to a response time?`, at: [{ path: "/partner-with-us/", find: "We read every enquiry" }] },
+      { id: "A10", priority: "med", says: `Steps after an enquiry: we get back to you, then a first conversation, then a site and brief review, then a **proposal with an indicative cost** and programme`, question: `Confirm. Is there a fee for feasibility or the proposal?`, at: [{ path: "/modular/partner-with-us/", find: "From first call to proposal" }] },
+      { id: "A11", priority: "low", says: `"We read every enquiry and come back to you."`, question: `Do we commit to a response time?`, at: [{ path: "/modular/partner-with-us/", find: "We read every enquiry" }] },
     ],
   },
   {
@@ -236,12 +237,12 @@ export const reviewSections: ReviewSection[] = [
     id: "team",
     title: "Team and partners",
     items: [
-      { id: "T1", priority: "med", says: `**Thomas Tierney**, Co-Founder and Director: "delivered many successful residential and commercial projects in Ireland, the UK and Australia"`, question: `Thomas to approve.`, at: [{ path: "/about/", find: "delivered many successful residential" }] },
-      { id: "T2", priority: "med", says: `**Nigel David**, Co-Founder and Director: "**over thirty years** of procurement experience …"`, question: `Nigel to approve.`, at: [{ path: "/about/", find: "over thirty years of procurement" }] },
-      { id: "T3", priority: "med", says: `**Andy David**, Co-Founder: technology, AI, consulting, capital raising`, question: `Andy to approve.`, at: [{ path: "/about/", find: "Andy has extensive experience" }] },
-      { id: "T4", priority: "med", says: `**Mike Liang**, China Lead: "an engineer with a strong technical background across architectural design, smart building systems, and environmental protection equipment"`, question: `Mike to approve.`, at: [{ path: "/about/", find: "Leading the company" }] },
-      { id: "T5", priority: "low", says: `Team intro: "**Designers, engineers, product specialists and project leads**"`, question: `Four people are shown. Does this overstate the team?`, at: [{ path: "/about/", find: "Designers, engineers, product specialists and project leads" }] },
-      { id: "T6", priority: "high", says: `15 partner logos under "Who we partner with": Kellett, MVP Group, MVP Consultants, CDI Group, Buildsource, Decobu, Hart & Co., Perth Building and Maintenance, Steadfast Roofing, Geniux, Peerless Finance, Seashells, Jurien Bay Resort, Artificial Intelligence Group, Other Stuff`, question: `Is each one a real delivery partner, and have they agreed to their logo being shown? "Artificial Intelligence Group" and "Other Stuff" look out of place among delivery partners.`, at: [{ path: "/about/", find: "Who we partner with" }, { path: "/partner-with-us/", find: "Who we deliver with" }] },
+      { id: "T1", priority: "med", says: `**Thomas Tierney**, Co-Founder and Director: "delivered many successful residential and commercial projects in Ireland, the UK and Australia"`, question: `Thomas to approve.`, at: [{ path: "/modular/about/", find: "delivered many successful residential" }] },
+      { id: "T2", priority: "med", says: `**Nigel David**, Co-Founder and Director: "**over thirty years** of procurement experience …"`, question: `Nigel to approve.`, at: [{ path: "/modular/about/", find: "over thirty years of procurement" }] },
+      { id: "T3", priority: "med", says: `**Andy David**, Co-Founder: technology, AI, consulting, capital raising`, question: `Andy to approve.`, at: [{ path: "/modular/about/", find: "Andy has extensive experience" }] },
+      { id: "T4", priority: "med", says: `**Mike Liang**, China Lead: "an engineer with a strong technical background across architectural design, smart building systems, and environmental protection equipment"`, question: `Mike to approve.`, at: [{ path: "/modular/about/", find: "Leading the company" }] },
+      { id: "T5", priority: "low", says: `Team intro: "**Designers, engineers, product specialists and project leads**"`, question: `Four people are shown. Does this overstate the team?`, at: [{ path: "/modular/about/", find: "Designers, engineers, product specialists and project leads" }] },
+      { id: "T6", priority: "high", says: `15 partner logos under "Who we partner with": Kellett, MVP Group, MVP Consultants, CDI Group, Buildsource, Decobu, Hart & Co., Perth Building and Maintenance, Steadfast Roofing, Geniux, Peerless Finance, Seashells, Jurien Bay Resort, Artificial Intelligence Group, Other Stuff`, question: `Is each one a real delivery partner, and have they agreed to their logo being shown? "Artificial Intelligence Group" and "Other Stuff" look out of place among delivery partners.`, at: [{ path: "/modular/about/", find: "Who we partner with" }, { path: "/modular/partner-with-us/", find: "Who we deliver with" }] },
     ],
   },
   {
@@ -312,7 +313,7 @@ export const reviewPages: ReviewPage[] = [
   },
   {
     id: "availability",
-    path: "/cloud-homes/availability/",
+    path: "/modular/cloud-homes/availability/",
     title: "Confirm availability",
     cards: [{ id: "availability-next", title: "After someone sends their design", items: ["P11", "D10"] }],
   },
@@ -341,19 +342,19 @@ export const reviewPages: ReviewPage[] = [
   },
   {
     id: "why",
-    path: "/why-cloud-modular/",
+    path: "/modular/why-cloud-modular/",
     title: "Why Cloud Modular",
     cards: [{ id: "why-claims", title: "Offices and sectors", items: ["C4", "C10"] }],
   },
   {
     id: "partner",
-    path: "/partner-with-us/",
+    path: "/modular/partner-with-us/",
     title: "Partner with us",
     cards: [{ id: "partner-enquiries", title: "Working with us", items: ["C9", "A10", "A11"] }],
   },
   {
     id: "about",
-    path: "/about/",
+    path: "/modular/about/",
     title: "About",
     cards: [
       { id: "about-team", title: "The team", items: ["T1", "T2", "T3", "T4", "T5"] },
@@ -362,7 +363,7 @@ export const reviewPages: ReviewPage[] = [
   },
   {
     id: "contact",
-    path: "/contact/",
+    path: "/modular/contact/",
     title: "Contact",
     cards: [{ id: "contact-details", title: "Contact details", items: ["C5", "C6", "C7", "C8"] }],
   },

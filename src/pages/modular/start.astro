@@ -14,13 +14,13 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-    { "@type": "ListItem", position: 2, name: "Get started", item: `${site.url}/start/` },
+    { "@type": "ListItem", position: 2, name: "Get started", item: `${site.url}/modular/start/` },
   ],
 };
 
 const routes = [
   {
-    href: "/cloud-homes/",
+    href: "/modular/cloud-homes/",
     image: "/projects/seashells-jurien-bay/street.webp",
     alt: "A modular residence at Seashells Jurien Bay with a timber-framed verandah and planted front garden",
     width: 1672,
@@ -31,7 +31,7 @@ const routes = [
     description: "Choose a home and its finishes in 3D, then send us your design and we will come back with a proposal for your site.",
   },
   {
-    href: "/partner-with-us/",
+    href: "/modular/partner-with-us/",
     image: "/Resi.webp",
     alt: "A multi-residential building with planted balconies against the sky",
     width: 928,
@@ -55,7 +55,7 @@ const routes = [
 ];
 ---
 
-<RefreshLayout title={title} description={description} canonical="/start/" structuredData={breadcrumbSchema}>
+<RefreshLayout title={title} description={description} canonical="/modular/start/" structuredData={breadcrumbSchema}>
   <PageIntro label="Get started" title="Where would you like to start?" lead="Design a home for your site, bring us a project, or ask us anything." />
 
   <section id="routes" data-theme="light" class="pb-section">

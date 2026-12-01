@@ -81,11 +81,11 @@ const groups = brand.footer.groups;
       </div>
     </div>
 
-    <!-- Row 3: Made by Cloud on columns 1–2, then the Cloud sites on columns 3–5 (this one unlinked) -->
+    <!-- Row 3: Cloud, the parent, on columns 1–2, then the Cloud sites on columns 3–5 (this one unlinked) -->
     <div class="footer-rule grid grid-cols-2 gap-x-gap-sm gap-y-4 py-6 md:grid-cols-6">
-      {masterbrand.href
+      {masterbrand.href && brandId !== "cloud"
         ? <a href={masterbrand.href} class="label label-muted footer-legal col-span-2">{masterbrand.name}</a>
-        : <p class="label label-muted col-span-2">{masterbrand.name}</p>}
+        : <p class:list={["label col-span-2", { "label-muted": brandId !== "cloud" }]} aria-current={brandId === "cloud" ? "page" : undefined}>{masterbrand.name}</p>}
       <nav class="col-span-2 grid grid-cols-3 gap-x-gap-sm md:col-span-3" aria-label="Cloud sites">
         {family.map((id) =>
           id === brandId

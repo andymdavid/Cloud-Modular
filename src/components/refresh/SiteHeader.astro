@@ -1,5 +1,5 @@
 ---
-import { brands, family, type Brand, type BrandId } from "@/data/brands";
+import { brands, family, masterbrand, type Brand, type BrandId } from "@/data/brands";
 import Logo from "@/components/refresh/Logo.astro";
 
 interface Props {
@@ -86,8 +86,11 @@ const menu = groups.map((group) => ({ ...group, links: group.links.map((link) =>
       <div class="mt-6 flex flex-wrap gap-1">
         <a data-menu-link href={brand.cta.href} class="btn-solid h-12 px-5">{brand.cta.label}</a>
       </div>
-      <!-- The Cloud sites, this one unlinked -->
+      <!-- Cloud and its sites, this one unlinked -->
       <nav class="mt-12 flex flex-wrap gap-x-6 gap-y-2" aria-label="Cloud sites">
+        {brandId === "cloud"
+          ? <span class="label" aria-current="page">{masterbrand.name}</span>
+          : <a data-menu-link href={masterbrand.href} class="label label-muted menu-family-link">{masterbrand.name}</a>}
         {family.map((id) =>
           id === brandId
             ? <span class="label" aria-current="page">{brands[id].name}</span>

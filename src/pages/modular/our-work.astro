@@ -14,12 +14,12 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-    { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/our-work/` },
+    { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/modular/our-work/` },
   ],
 };
 ---
 
-<RefreshLayout title={title} description={description} canonical="/our-work/" structuredData={breadcrumbSchema}>
+<RefreshLayout title={title} description={description} canonical="/modular/our-work/" structuredData={breadcrumbSchema}>
   <!-- On phones the intro and the featured video under it fill the first screen -->
   <div class="intro-screen mb-section">
     <PageIntro label="Our work" title="Selected work" lead={description} />
@@ -57,7 +57,7 @@ const breadcrumbSchema = {
       {projects.map((project, index) => (
         <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
           <MediaCard
-            href={`/our-work/${project.slug}/`}
+            href={`/modular/our-work/${project.slug}/`}
             image={project.image}
             alt={project.imageAlt}
             imagePosition={project.imagePosition}

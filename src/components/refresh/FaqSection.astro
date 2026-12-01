@@ -27,5 +27,5 @@ const items = faqItems.filter(
 
 <SplitSection id={id} label={label} rule={rule}>
   <Accordion items={items.map((item) => ({ title: item.question, body: item.answer }))} />
-  {more && <a href="/faq/" class="btn mt-10">See all questions</a>}
+  {more && <a href="/modular/faq/" class="btn mt-10">See all questions</a>}
 </SplitSection>

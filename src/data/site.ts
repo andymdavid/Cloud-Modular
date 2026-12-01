@@ -7,9 +7,9 @@ export const site = {
   enquiryHref:
     "mailto:nigel@cloudmodular.com.au?subject=Cloud%20Modular%20Website%20Inquiry",
   /** "Enquire now" leads here: general enquiries. Project enquiries use the form on /partner-with-us/. */
-  contactHref: "/contact/",
+  contactHref: "/modular/contact/",
   /** Get started: the page that routes visitors to Design yours, Partner with us or Contact. */
-  startHref: "/start/",
+  startHref: "/modular/start/",
   linkedIn: "https://www.linkedin.com/company/cloudmodular",
   hours: "Monday - Friday, 9am - 5pm AWST",
   offices: [
@@ -307,12 +307,12 @@ export const projects = [
 // Each question carries the page it belongs to (`topic`, also its group on /faq/) and any other pages it should
 // appear on (`alsoOn`). The refresh pages show their own short set; /faq/ shows all, grouped in faqTopics order.
 export const faqTopics = [
-  { id: "general", label: "Projects and delivery", href: "/" },
-  { id: "quality", label: "Manufacturing and quality", href: "/quality/" },
-  { id: "why", label: "Why Cloud Modular", href: "/why-cloud-modular/" },
-  { id: "approach", label: "Process and engagement", href: "/our-approach/" },
-  { id: "partner", label: "Working with us", href: "/partner-with-us/" },
-  { id: "cloud-homes", label: "Cloud Homes", href: "/cloud-homes/" },
+  { id: "general", label: "Projects and delivery", href: "/modular/" },
+  { id: "quality", label: "Manufacturing and quality", href: "/modular/quality/" },
+  { id: "why", label: "Why Cloud Modular", href: "/modular/why-cloud-modular/" },
+  { id: "approach", label: "Process and engagement", href: "/modular/our-approach/" },
+  { id: "partner", label: "Working with us", href: "/modular/partner-with-us/" },
+  { id: "cloud-homes", label: "Cloud Homes", href: "/modular/cloud-homes/" },
   { id: "trade", label: "Cloud Trade", href: "/trade/" },
 ] as const;
 

@@ -20,12 +20,12 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-    { "@type": "ListItem", position: 2, name: "Partner With Us", item: `${site.url}/partner-with-us/` },
+    { "@type": "ListItem", position: 2, name: "Partner With Us", item: `${site.url}/modular/partner-with-us/` },
   ],
 };
 ---
 
-<RefreshLayout title={title} description={description} canonical="/partner-with-us/" structuredData={breadcrumbSchema}>
+<RefreshLayout title={title} description={description} canonical="/modular/partner-with-us/" structuredData={breadcrumbSchema}>
   <!-- On phones the intro and the image under it fill the first screen -->
   <div class="intro-screen mb-section">
     <PageIntro label="Partner with us" title="One partner from feasibility to handover" lead="Developers, builders, government and design teams work with us to design, manufacture, ship and install modular buildings across Western Australia and nationally.">
@@ -61,7 +61,7 @@ const breadcrumbSchema = {
   <ImagePanel id="ways-to-work" label="Ways to work with us" title="Start where it suits you" image="/Checks.webp" alt="An apartment building with timber-lined balconies and planting" width={1456} height={816} imagePosition="60% center">
     <p class="text-body text-fg-muted">{engagementModels.intro}</p>
     <Accordion items={engagementModels.items} name="ways" openFirst class="mt-10" />
-    <a href="/our-approach/#process" class="btn mt-10">See the full process</a>
+    <a href="/modular/our-approach/#process" class="btn mt-10">See the full process</a>
   </ImagePanel>
 
   <!-- What happens next: the steps from an enquiry to a proposal -->
@@ -90,14 +90,14 @@ const breadcrumbSchema = {
   <section id="projects" data-theme="light" class="scroll-mt-header pb-section">
     <div class="shell">
       <SectionHead label="Projects" title="Selected work">
-        <a slot="actions" href="/our-work/" class="btn">All projects</a>
+        <a slot="actions" href="/modular/our-work/" class="btn">All projects</a>
       </SectionHead>
     </div>
     <CardRow label="Projects" class="mt-12 sm:mt-16">
       {projects.map((project, index) => (
         <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
           <MediaCard
-            href={`/our-work/${project.slug}/`}
+            href={`/modular/our-work/${project.slug}/`}
             image={project.image}
             alt={project.imageAlt}
             imagePosition={project.imagePosition}

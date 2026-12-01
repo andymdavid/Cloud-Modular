@@ -1,5 +1,5 @@
 /**
- * Project pages (/our-work/<slug>/). Sources, all in Design-Docs/ unless noted:
+ * Project pages (/modular/our-work/<slug>/). Sources, all in Design-Docs/ unless noted:
  *   - Seashells Jurien Bay: seashellsjurienbay.com (108 residences, 40,000 m² beachfront, residence types,
  *     amenities, 8-star and energy features, resort operator), the Capel submission (MVP Group develops it and
  *     Cloud Modular manufactures the modules) and the Kellett building permit sets for Types A–C (architect,

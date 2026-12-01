@@ -430,7 +430,7 @@ export const tradeProjects = [
           { label: "Modules", value: "Cloud Modular" },
           { label: "We supply", value: "Furniture and fittings" },
         ],
-        link: { label: "The project on Cloud Modular", href: "/our-work/seashells-jurien-bay/" },
+        link: { label: "The project on Cloud Modular", href: "/modular/our-work/seashells-jurien-bay/" },
         gallery: [
           {
             kind: "pair",

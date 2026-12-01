@@ -24,13 +24,13 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-    { "@type": "ListItem", position: 2, name: "Our Work", item: `${site.url}/our-work/` },
-    { "@type": "ListItem", position: 3, name: project.name, item: `${site.url}/our-work/${project.slug}/` },
+    { "@type": "ListItem", position: 2, name: "Our Work", item: `${site.url}/modular/our-work/` },
+    { "@type": "ListItem", position: 3, name: project.name, item: `${site.url}/modular/our-work/${project.slug}/` },
   ],
 };
 ---
 
-<RefreshLayout title={title} description={project.description} canonical={`/our-work/${project.slug}/`} structuredData={breadcrumbSchema} overlayHeader>
+<RefreshLayout title={title} description={project.description} canonical={`/modular/our-work/${project.slug}/`} structuredData={breadcrumbSchema} overlayHeader>
   <!-- Hero: the project's lead image full-bleed, name and details bottom-left -->
   <section data-hero data-theme="dark" class="relative h-[100svh] min-h-[560px] overflow-hidden">
     <img src={project.hero.src} alt={project.hero.alt} width={project.hero.width} height={project.hero.height} fetchpriority="high" class="hero-media absolute inset-0 h-full w-full object-cover" style={project.hero.position ? `object-position:${project.hero.position}` : undefined} />
@@ -38,7 +38,7 @@ const breadcrumbSchema = {
     <div class="shell relative flex h-full flex-col justify-end pb-10 sm:pb-14">
       <div class="grid-12 items-end gap-y-6">
         <div class="col-span-12 lg:col-span-9">
-          <a href="/our-work/" class="label text-sage">Our work</a>
+          <a href="/modular/our-work/" class="label text-sage">Our work</a>
           <h1 class="mt-5 text-hero">{project.name}</h1>
         </div>
         <dl class="col-span-12 flex flex-wrap gap-x-8 gap-y-3 lg:col-span-3 lg:flex-col lg:items-end lg:text-right">
@@ -105,7 +105,7 @@ const breadcrumbSchema = {
         ))}
       </dl>
     )}
-    <a href="/our-approach/" class="btn mt-10">How we work</a>
+    <a href="/modular/our-approach/" class="btn mt-10">How we work</a>
   </SplitSection>
 
   <!-- Project team: each party by role, in hairline rows -->
@@ -125,14 +125,14 @@ const breadcrumbSchema = {
     <div class="shell">
       <SectionHead label="More projects" title="Other work">
         <Fragment slot="actions">
-          <a href="/our-work/" class="btn">All projects</a>
+          <a href="/modular/our-work/" class="btn">All projects</a>
         </Fragment>
       </SectionHead>
       <ul class="mt-12 grid gap-x-gap-sm gap-y-12 md:grid-cols-2">
         {others.map((card, index) => (
           <li data-reveal style={`--reveal-delay:${index * 80}ms`}>
             <MediaCard
-              href={`/our-work/${card.slug}/`}
+              href={`/modular/our-work/${card.slug}/`}
               image={card.image}
               alt={card.imageAlt}
               imagePosition={card.imagePosition}

@@ -1,0 +1,24 @@
+# Cloudflare Pages: Cloud Modular moved from the root to /modular/ when the Cloud parent took the root.
+# Old addresses, including every cloudmodular.com.au page, go to their new place.
+/about /modular/about/ 301
+/about/* /modular/about/:splat 301
+/contact /modular/contact/ 301
+/contact/* /modular/contact/:splat 301
+/faq /modular/faq/ 301
+/faq/* /modular/faq/:splat 301
+/our-approach /modular/our-approach/ 301
+/our-approach/* /modular/our-approach/:splat 301
+/our-work /modular/our-work/ 301
+/our-work/* /modular/our-work/:splat 301
+/partner-with-us /modular/partner-with-us/ 301
+/partner-with-us/* /modular/partner-with-us/:splat 301
+/quality /modular/quality/ 301
+/quality/* /modular/quality/:splat 301
+/start /modular/start/ 301
+/start/* /modular/start/:splat 301
+/why-cloud-modular /modular/why-cloud-modular/ 301
+/why-cloud-modular/* /modular/why-cloud-modular/:splat 301
+/cloud-homes /modular/cloud-homes/ 301
+/cloud-homes/* /modular/cloud-homes/:splat 301
+/alt-home/ /modular/ 301
+/cloud/ / 301

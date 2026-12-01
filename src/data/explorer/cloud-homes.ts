@@ -1,5 +1,5 @@
 /**
- * Cloud Homes: source geometry for the three homes in the "Design yours" tool (/cloud-homes/design/).
+ * Cloud Homes: source geometry for the three homes in the "Design yours" tool (/modular/cloud-homes/design/).
  *
  * Source: Kellett Design Group, "1 Casuarina Crescent, Jurien Bay", building permit sets printed 21/10/2026:
  *   1 Bed   Short Stay 1 Bed Villa, rev C07 (sheets 5 GF plan, 12 3D perspectives)
